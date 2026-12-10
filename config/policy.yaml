@@ -1,0 +1,78 @@
+# Approval policy — decides the gate for each proposed action.
+# Evaluated by code (packages/core/src/policy.ts), on the server. The LLM never sees or changes this.
+#
+# Gates, from least to most strict: auto < approve < approve_two < blocked
+# typed_confirmation is an extra requirement added on top of the gate.
+#
+# Order of evaluation:
+#   1. Validation: action must exist in the catalog and params must validate → otherwise "blocked"
+#   2. Effective blast radius = catalog value, raised by escalation rules (VIP user, server)
+#   3. Effective confidence = planner confidence, capped by the evidence rule
+#   4. Base gate from the selected autonomy level
+#   5. Hard rules (all levels) can only make the gate STRICTER, never looser
+
+version: policy-v1
+
+blast_rank: { case: 0, session: 1, user: 2, device: 2, privileged: 3, org: 4 }
+
+confidence_cap:
+  # Number of distinct evidence SOURCES (systems) cited by the action.
+  - if_sources_below: 2
+    max_confidence: medium
+
+levels:
+  advisory:
+    description: AI investigates and suggests; humans approve every action except case notes.
+    rules:
+      - if: { requires_human: true }
+        gate: approve
+      - if: { blast_max: case }
+        gate: auto
+      - gate: approve
+
+  balanced:
+    description: Safe, reversible, single-user actions with strong evidence run automatically.
+    rules:
+      - if: { requires_human: true }
+        gate: approve
+      - if: { blast_max: case }
+        gate: auto
+      - if: { blast_max: user, disruptive: false, not_irreversible: true, confidence_min: high }
+        gate: auto
+      - gate: approve
+
+  aggressive:
+    description: Fast containment; disruptive actions run automatically when confidence is high.
+    rules:
+      - if: { requires_human: true }
+        gate: approve
+      - if: { blast_max: case }
+        gate: auto
+      - if: { blast_max: privileged, not_irreversible: true, confidence_min: medium, disruptive: false }
+        gate: auto
+      - if: { blast_max: privileged, not_irreversible: true, confidence_min: high, disruptive: true }
+        gate: auto
+      - gate: approve
+
+default_level: balanced
+
+hard_rules:
+  - id: H1
+    description: Irreversible actions are never automatic and need the target typed to confirm.
+    if: { reversibility: irreversible }
+    min_gate: approve
+    typed_confirmation: true
+  - id: H2
+    description: Organization-wide actions are never automatic.
+    if: { blast_min: org }
+    min_gate: approve
+  - id: H3
+    description: Low-confidence actions are never automatic.
+    if: { confidence_max: low }
+    min_gate: approve
+  - id: H4
+    description: Two-person rule for actions that disrupt privileged targets or permanently affect the whole organization.
+    if_any:
+      - { blast_min: privileged, disruptive: true }
+      - { blast_min: org, reversibility: irreversible }
+    min_gate: approve_two

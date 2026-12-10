@@ -1,0 +1,136 @@
+# Action catalog — the ONLY actions the response planner may propose.
+# The policy gate (config/policy.yaml) reads these attributes to decide who must approve.
+#
+# blast_radius (rank): case=0, session=1, user=2, device=2, privileged=3, org=4
+#   An action on a VIP user or a server is escalated to "privileged" (see escalation).
+# reversibility: instant (one-click undo) | recoverable (undo possible, with side effects) | irreversible
+# disruptive: true if it stops a person or system from working normally
+# requires_human: true if a human must always decide (e.g. closing a case)
+
+version: catalog-v1
+
+actions:
+  - id: case.add_note
+    system: case
+    label: Add investigation note
+    params: { text: string }
+    blast_radius: case
+    reversibility: instant
+    disruptive: false
+    undo: Delete the note
+
+  - id: case.set_severity
+    system: case
+    label: Change incident severity
+    params: { severity: [low, medium, high, critical] }
+    blast_radius: case
+    reversibility: instant
+    disruptive: false
+    undo: Restore previous severity
+
+  - id: case.close_false_positive
+    system: case
+    label: Close incident as false positive
+    params: { reason: string }
+    blast_radius: case
+    reversibility: instant
+    disruptive: false
+    requires_human: true
+    undo: Reopen the incident
+
+  - id: idp.revoke_sessions
+    system: idp
+    label: Sign the user out everywhere
+    params: { user_id: user }
+    blast_radius: session
+    reversibility: recoverable
+    disruptive: false
+    undo: Not needed; the user signs in again
+
+  - id: idp.reset_credentials
+    system: idp
+    label: Force password and MFA re-registration
+    params: { user_id: user }
+    blast_radius: user
+    reversibility: recoverable
+    disruptive: false
+    undo: Cancel the pending reset; previous MFA devices are restored
+
+  - id: idp.disable_account
+    system: idp
+    label: Disable user account
+    params: { user_id: user }
+    blast_radius: user
+    reversibility: instant
+    disruptive: true
+    undo: Re-enable the account
+
+  - id: mail.remove_inbox_rule
+    system: mail
+    label: Remove mailbox rule
+    params: { user_id: user, rule_id: string }
+    blast_radius: user
+    reversibility: instant
+    disruptive: false
+    undo: Restore the rule
+
+  - id: mail.block_sender_domain
+    system: mail
+    label: Block sender domain for the whole company
+    params: { domain: domain }
+    blast_radius: org
+    reversibility: instant
+    disruptive: false
+    undo: Remove the block
+
+  - id: mail.purge_message
+    system: mail
+    label: Delete message from all mailboxes
+    params: { message_id: string }
+    blast_radius: org
+    reversibility: irreversible
+    disruptive: false
+    undo: null
+
+  - id: edr.isolate_host
+    system: edr
+    label: Isolate device from the network
+    params: { host_id: host }
+    blast_radius: device
+    reversibility: instant
+    disruptive: true
+    undo: Release isolation
+
+  - id: edr.kill_process
+    system: edr
+    label: Terminate process and quarantine file
+    params: { host_id: host, process_id: string }
+    blast_radius: device
+    reversibility: irreversible
+    disruptive: false
+    undo: null
+
+  - id: fs.enable_readonly
+    system: fileserver
+    label: Switch file share to read-only
+    params: { share_id: string }
+    blast_radius: privileged
+    reversibility: instant
+    disruptive: true
+    undo: Restore read-write access
+
+  - id: net.block_ip
+    system: firewall
+    label: Block IP address at the firewall
+    params: { ip: ip }
+    blast_radius: org
+    reversibility: instant
+    disruptive: false
+    undo: Remove the block
+
+# Escalation: a target's attributes can raise the blast radius.
+escalation:
+  - when: "params.user_id refers to a user with vip: true"
+    blast_radius: privileged
+  - when: "params.host_id refers to a host with role: server"
+    blast_radius: privileged
