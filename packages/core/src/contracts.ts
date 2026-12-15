@@ -7,6 +7,8 @@ export interface Host { id: string; hostname: string; owner: string | null; role
   os: string; isolated: boolean; edrHealthy: boolean; }
 export interface IpInfo { ip: string; asn: string; org: string; country: string; city: string;
   reputation: "malicious" | "suspicious" | "unknown" | "benign"; tags: string[]; }  // simulated threat intel
+export interface DomainInfo { domain: string; reputation: "malicious" | "suspicious" | "unknown" | "benign";
+  registeredDaysAgo: number | null; tags: string[]; }  // simulated threat intel
 
 // ---------- Incident and evidence ----------
 export type Severity = "low" | "medium" | "high" | "critical";
@@ -49,7 +51,7 @@ export interface TriageOutput {
 }
 
 export interface EnrichmentOutput {
-  users: User[]; hosts: Host[]; ips: IpInfo[];
+  users: User[]; hosts: Host[]; ips: IpInfo[]; domains: DomainInfo[];
   hr: { userId: string; travel?: { city: string; from: string; to: string } }[];
   priorIncidents: { entity: string; count90d: number }[];
 }

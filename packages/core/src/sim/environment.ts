@@ -1,7 +1,7 @@
 // The simulated company: data/environment.json, copied into each visitor's session.
 import { z } from "zod";
-import type { Host, IpInfo, User } from "../contracts";
-import type { PolicyContext } from "../policy";
+import type { DomainInfo, Host, IpInfo, User } from "../contracts";
+import type { PolicyTargets } from "../policy";
 
 const id = z.string().min(1);
 const time = z.iso.datetime();
@@ -39,6 +39,13 @@ const ipInfo: z.ZodType<IpInfo> = z.strictObject({
   tags: z.array(z.string()),
 });
 
+const domainInfo: z.ZodType<DomainInfo> = z.strictObject({
+  domain: z.string(),
+  reputation,
+  registeredDaysAgo: z.number().int().nonnegative().nullable(),
+  tags: z.array(z.string()),
+});
+
 const environmentSchema = z.strictObject({
   now: time, // fixed clock, so recordings never go stale
   // IdP
@@ -67,7 +74,7 @@ const environmentSchema = z.strictObject({
   // Threat intel
   intel: z.strictObject({
     ips: z.array(ipInfo),
-    domains: z.array(z.strictObject({ domain: z.string(), reputation, tags: z.array(z.string()) })),
+    domains: z.array(domainInfo),
   }),
   // Case history
   priorIncidents: z.array(z.strictObject({ id, entity: id, time })),
@@ -81,7 +88,7 @@ export function parseEnvironment(json: string): Environment {
 }
 
 /** What the policy gate needs to know about the current state: which targets exist, and who owns them. */
-export function policyTargets(state: Environment): Pick<PolicyContext, "users" | "hosts" | "resources"> {
+export function policyTargets(state: Environment): PolicyTargets {
   return {
     users: state.users,
     hosts: state.hosts,

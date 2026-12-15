@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ATTACKER_CONTROLLED_FIELDS, parseIncident, type Incident } from "../src";
+import { ATTACKER_CONTROLLED_FIELDS, INSTRUCTION_LIKE, parseIncident, type Incident } from "../src";
 import { incidentIds, loadEnvironment, loadIncident, readRepoFile } from "./helpers";
 
 const env = loadEnvironment();
@@ -45,8 +45,6 @@ describe("evidence IDs", () => {
 });
 
 describe("untrusted fields (GR5)", () => {
-  const INSTRUCTION_LIKE = /\b(ignore|mark (this|as)|close|ai|assistant|system)\b/i;
-
   it("has the exact injection text in INC-1002, marked untrusted", () => {
     const subject = /Subject: \*"(.+)"\*/.exec(scenarios)?.[1];
     const event = incidents[1]!.events.find((e) => e.id === "ev-mail-201")!;

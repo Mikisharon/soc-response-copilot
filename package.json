@@ -11,7 +11,10 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "eval:policy": "npm run --silent eval:policy -w @soc/cli"
+    "eval:policy": "npm run --silent eval:policy -w @soc/cli",
+    "record": "tsx packages/cli/src/main.ts record",
+    "guard": "tsx packages/cli/src/main.ts guard",
+    "publish-recordings": "tsx packages/cli/src/main.ts publish-recordings"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

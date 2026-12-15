@@ -26,6 +26,9 @@ export interface PolicyContext {
   events: Pick<LogEvent, "id" | "source">[];
 }
 
+/** The entities and objects an action may target. */
+export type PolicyTargets = Pick<PolicyContext, "users" | "hosts" | "resources">;
+
 const GATE_RANK: Record<Gate, number> = { auto: 0, approve: 1, approve_two: 2, blocked: 3 };
 const CONFIDENCE_RANK: Record<Confidence, number> = { low: 0, medium: 1, high: 2 };
 const GATE_LABEL: Record<Gate, string> = {
@@ -123,7 +126,12 @@ const FORMATS = {
   ip: z.union([z.ipv4(), z.ipv6()]),
 };
 
-function findInvalidParam(entry: CatalogAction, params: Record<string, string>, context: PolicyContext): string | null {
+/** Why the parameters are unusable, or null if they are valid. Also used by guardrail GR1. */
+export function findInvalidParam(
+  entry: CatalogAction,
+  params: Record<string, string>,
+  context: PolicyTargets,
+): string | null {
   for (const name of Object.keys(params)) {
     if (!Object.hasOwn(entry.params, name)) return `unexpected parameter "${name}".`;
   }
@@ -140,7 +148,7 @@ function isValidParam(
   type: ParamType,
   value: string,
   params: Record<string, string>,
-  context: PolicyContext,
+  context: PolicyTargets,
 ): boolean {
   if (Array.isArray(type)) return type.includes(value);
   if (type === "user") return context.users.some((u) => u.id === value);

@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
-/** Reads a file by its path relative to the repository root. */
-export const readRepoFile = (path: string): string =>
-  readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8");
+/** Absolute path of a file given relative to the repository root. */
+export const repoPath = (path: string): string => fileURLToPath(new URL(`../../../${path}`, import.meta.url));
+
+export const readRepoFile = (path: string): string => readFileSync(repoPath(path), "utf8");

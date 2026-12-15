@@ -145,12 +145,12 @@
       {"ip": "203.0.113.90", "asn": "AS64505", "org": "Example Video Meetings", "country": "DE", "city": "Frankfurt", "reputation": "benign", "tags": ["video-meetings"]}
     ],
     "domains": [
-      {"domain": "northwind-labs.example", "reputation": "benign", "tags": ["corporate"]},
-      {"domain": "fastmail-secure.example", "reputation": "unknown", "tags": []},
-      {"domain": "share-portal.test", "reputation": "suspicious", "tags": ["newly-registered"]},
-      {"domain": "papertrail-supplies.example", "reputation": "benign", "tags": ["supplier"]},
-      {"domain": "industry-news.example", "reputation": "benign", "tags": ["newsletter"]},
-      {"domain": "updates.vendor.example", "reputation": "benign", "tags": ["software-updates"]}
+      {"domain": "northwind-labs.example", "reputation": "benign", "registeredDaysAgo": 3120, "tags": ["corporate"]},
+      {"domain": "fastmail-secure.example", "reputation": "unknown", "registeredDaysAgo": 9, "tags": ["newly-registered"]},
+      {"domain": "share-portal.test", "reputation": "suspicious", "registeredDaysAgo": 4, "tags": ["newly-registered"]},
+      {"domain": "papertrail-supplies.example", "reputation": "benign", "registeredDaysAgo": 2460, "tags": ["supplier"]},
+      {"domain": "industry-news.example", "reputation": "benign", "registeredDaysAgo": 4015, "tags": ["newsletter"]},
+      {"domain": "updates.vendor.example", "reputation": "benign", "registeredDaysAgo": 5230, "tags": ["software-updates"]}
     ]
   },
   "priorIncidents": [

@@ -12,6 +12,7 @@
 - INC-1004: returns Yael's travel notice and `vip: true`.
 - INC-1002: returns `198.51.100.23` as malicious.
 - Unknown IP → `reputation: "unknown"`, not guessed.
+- Unknown domain → `reputation: "unknown"` and `registeredDaysAgo: null`, not guessed.
 
 ---
 **Why this matters:** facts must be exact, so they come from code. The LLM later reasons over these facts but never invents them.
