@@ -88,7 +88,7 @@ Copy the printed `database_id` into the Worker config when Claude Code creates i
 ## Step 7 — Evaluation and tuning
 
 **Prompt:**
-> Implement `npm run eval` per eval/README.md: score every recording against eval/cases.yaml, classify errors as critical/major/minor, compute the product metrics (approvals per incident per level, simulated time to contain, restraint), write eval/results/report.json, and exit non-zero on any critical error.
+> Implement `npm run eval` per eval/README.md: score every recording against eval/cases.yaml, classify errors as critical/major/minor, compute the product metrics (approvals per incident per level, simulated time to contain, restraint), write eval/results/report.json, and exit non-zero on any critical error. Required items are scored; optional items (`actions_optional`, `techniques_optional`) are never penalized. Add a test that the required and optional actions and techniques in docs/scenarios.md match eval/cases.yaml.
 
 **You do:** run it, read every failure, fix one thing at a time (skill instruction, catalog attribute or policy rule), and log each change in `eval/CHANGELOG.md`.
 
