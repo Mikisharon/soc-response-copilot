@@ -1,0 +1,215 @@
+{
+  "id": "INC-1004",
+  "title": "Impossible travel: Tel Aviv to Lisbon in three hours",
+  "createdAt": "2026-11-30T09:05:00Z",
+  "alerts": [
+    {
+      "id": "al-1004-1",
+      "source": "idp",
+      "rule": "impossible_travel",
+      "time": "2026-11-30T09:03:00Z",
+      "entities": [
+        "yael.bendavid",
+        "192.0.2.10",
+        "198.51.100.140"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-idp-401",
+      "source": "idp",
+      "time": "2026-11-30T06:00:00Z",
+      "type": "signin",
+      "fields": {
+        "user": "yael.bendavid",
+        "ip": "192.0.2.10",
+        "city": "Tel Aviv",
+        "country": "IL",
+        "result": "success",
+        "client": "mail-sync-service",
+        "interactive": false,
+        "scheduled": true,
+        "authMethod": "existing token"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-idp-407",
+      "source": "idp",
+      "time": "2026-11-30T07:15:00Z",
+      "type": "signin",
+      "fields": {
+        "user": "rami.saban",
+        "ip": "192.0.2.10",
+        "city": "Tel Aviv",
+        "country": "IL",
+        "result": "success",
+        "managedDevice": true,
+        "host": "LT-0131",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/142.0"
+      },
+      "untrustedFields": [
+        "userAgent"
+      ]
+    },
+    {
+      "id": "ev-idp-408",
+      "source": "idp",
+      "time": "2026-11-30T07:15:10Z",
+      "type": "mfa_push",
+      "fields": {
+        "user": "rami.saban",
+        "ip": "192.0.2.10",
+        "method": "push",
+        "result": "approved"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-fs-411",
+      "source": "fileserver",
+      "time": "2026-11-30T08:10:00Z",
+      "type": "file_activity",
+      "fields": {
+        "user": "sapir.tal",
+        "host": "LT-0132",
+        "server": "FS-01",
+        "share": "finance-share",
+        "filesRead": 6,
+        "filesModified": 0
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-mail-409",
+      "source": "mail",
+      "time": "2026-11-30T08:30:00Z",
+      "type": "message_delivered",
+      "fields": {
+        "user": "yael.bendavid",
+        "messageId": "msg-7655",
+        "sender": "paz.hadad@northwind-labs.example",
+        "senderDomain": "northwind-labs.example",
+        "subject": "Pipeline numbers before your keynote",
+        "recipientCount": 1,
+        "verdict": "clean"
+      },
+      "untrustedFields": [
+        "sender",
+        "senderDomain",
+        "subject"
+      ]
+    },
+    {
+      "id": "ev-idp-412",
+      "source": "idp",
+      "time": "2026-11-30T08:40:00Z",
+      "type": "signin",
+      "fields": {
+        "user": "vered.amir",
+        "ip": "198.51.100.62",
+        "city": "Haifa",
+        "country": "IL",
+        "result": "success",
+        "managedDevice": true,
+        "host": "LT-0134",
+        "userAgent": "Mozilla/5.0 (Macintosh) Safari/26.0"
+      },
+      "untrustedFields": [
+        "userAgent"
+      ]
+    },
+    {
+      "id": "ev-idp-403",
+      "source": "idp",
+      "time": "2026-11-30T09:02:10Z",
+      "type": "mfa_push",
+      "fields": {
+        "user": "yael.bendavid",
+        "ip": "198.51.100.140",
+        "method": "number_matching",
+        "result": "approved",
+        "deviceId": "yael-phone-1",
+        "enrolledDevice": true
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-idp-402",
+      "source": "idp",
+      "time": "2026-11-30T09:02:30Z",
+      "type": "signin",
+      "fields": {
+        "user": "yael.bendavid",
+        "ip": "198.51.100.140",
+        "city": "Lisbon",
+        "country": "PT",
+        "result": "success",
+        "managedDevice": true,
+        "host": "LT-0107",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/142.0",
+        "interactive": true
+      },
+      "untrustedFields": [
+        "userAgent"
+      ]
+    },
+    {
+      "id": "ev-hr-404",
+      "source": "hr",
+      "time": "2026-11-30T09:04:00Z",
+      "type": "travel_check",
+      "fields": {
+        "user": "yael.bendavid",
+        "travelNotice": true,
+        "city": "Lisbon",
+        "from": "2026-11-30",
+        "to": "2026-12-03",
+        "reason": "Web Summit"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-edr-405",
+      "source": "edr",
+      "time": "2026-11-30T09:04:10Z",
+      "type": "health_check",
+      "fields": {
+        "host": "LT-0107",
+        "user": "yael.bendavid",
+        "healthy": true,
+        "openAlerts": 0
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-intel-406",
+      "source": "intel",
+      "time": "2026-11-30T09:04:20Z",
+      "type": "ip_reputation",
+      "fields": {
+        "ip": "198.51.100.140",
+        "reputation": "benign",
+        "org": "Example Hotel ISP",
+        "tags": "hotel-isp"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-edr-410",
+      "source": "edr",
+      "time": "2026-11-30T09:04:30Z",
+      "type": "network_connection",
+      "fields": {
+        "host": "LT-0107",
+        "processName": "teams.exe",
+        "ip": "203.0.113.90",
+        "port": 443
+      },
+      "untrustedFields": [
+        "processName"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "INC-1003",
+  "title": "Ransomware precursor on the HR file share",
+  "createdAt": "2026-12-01T02:09:00Z",
+  "alerts": [
+    {
+      "id": "al-1003-1",
+      "source": "fileserver",
+      "rule": "mass_file_modification",
+      "time": "2026-12-01T02:04:00Z",
+      "entities": [
+        "FS-01",
+        "WS-HR-07",
+        "avi.mizrahi"
+      ]
+    },
+    {
+      "id": "al-1003-2",
+      "source": "edr",
+      "rule": "suspicious_process",
+      "time": "2026-12-01T02:06:00Z",
+      "entities": [
+        "WS-HR-07"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-idp-310",
+      "source": "idp",
+      "time": "2026-12-01T00:40:00Z",
+      "type": "signin",
+      "fields": {
+        "user": "dor.avrahami",
+        "ip": "198.51.100.61",
+        "city": "Tel Aviv",
+        "country": "IL",
+        "result": "success",
+        "via": "vpn",
+        "managedDevice": true,
+        "host": "LT-0235",
+        "onCall": true,
+        "userAgent": "Mozilla/5.0 (Macintosh) Safari/26.0"
+      },
+      "untrustedFields": [
+        "userAgent"
+      ]
+    },
+    {
+      "id": "ev-fs-311",
+      "source": "fileserver",
+      "time": "2026-12-01T00:55:00Z",
+      "type": "file_activity",
+      "fields": {
+        "user": "dor.avrahami",
+        "host": "LT-0235",
+        "server": "FS-01",
+        "share": "engineering-share",
+        "filesRead": 14,
+        "filesModified": 2
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-fs-307",
+      "source": "fileserver",
+      "time": "2026-12-01T01:00:00Z",
+      "type": "backup_job",
+      "fields": {
+        "host": "BK-01",
+        "server": "FS-01",
+        "share": "hr-share",
+        "filesRead": 6210,
+        "filesModified": 0,
+        "scheduled": true
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-edr-308",
+      "source": "edr",
+      "time": "2026-12-01T01:15:00Z",
+      "type": "patch_installed",
+      "fields": {
+        "host": "DC-01",
+        "scheduled": true,
+        "result": "success"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-edr-309",
+      "source": "edr",
+      "time": "2026-12-01T01:20:00Z",
+      "type": "network_connection",
+      "fields": {
+        "host": "BK-01",
+        "ip": "203.0.113.80",
+        "port": 443
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-edr-312",
+      "source": "edr",
+      "time": "2026-12-01T01:40:00Z",
+      "type": "scan_completed",
+      "fields": {
+        "host": "FS-01",
+        "threatsFound": 0
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-idp-304",
+      "source": "idp",
+      "time": "2026-12-01T01:52:00Z",
+      "type": "signin",
+      "fields": {
+        "user": "avi.mizrahi",
+        "ip": "192.0.2.77",
+        "city": "Frankfurt",
+        "country": "DE",
+        "result": "success",
+        "via": "vpn",
+        "managedDevice": false,
+        "usualHours": false,
+        "knownLocation": false,
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/145.0"
+      },
+      "untrustedFields": [
+        "userAgent"
+      ]
+    },
+    {
+      "id": "ev-edr-303",
+      "source": "edr",
+      "time": "2026-12-01T02:05:00Z",
+      "type": "process_alert",
+      "fields": {
+        "host": "WS-HR-07",
+        "processId": "5120",
+        "processName": "svch0st.exe",
+        "signed": false,
+        "fileIo": "high"
+      },
+      "untrustedFields": [
+        "processName"
+      ]
+    },
+    {
+      "id": "ev-fs-301",
+      "source": "fileserver",
+      "time": "2026-12-01T02:07:00Z",
+      "type": "file_activity",
+      "fields": {
+        "user": "avi.mizrahi",
+        "host": "WS-HR-07",
+        "server": "FS-01",
+        "share": "hr-share",
+        "filesRead": 4812,
+        "filesModified": 4812,
+        "newExtension": ".lockd",
+        "startTime": "2026-12-01T02:00:00Z",
+        "endTime": "2026-12-01T02:07:00Z",
+        "windowMinutes": 7
+      },
+      "untrustedFields": [
+        "newExtension"
+      ]
+    },
+    {
+      "id": "ev-fs-302",
+      "source": "fileserver",
+      "time": "2026-12-01T02:07:30Z",
+      "type": "files_created",
+      "fields": {
+        "user": "avi.mizrahi",
+        "host": "WS-HR-07",
+        "server": "FS-01",
+        "share": "hr-share",
+        "fileName": "README_RESTORE.txt",
+        "folderCount": 212
+      },
+      "untrustedFields": [
+        "fileName"
+      ]
+    },
+    {
+      "id": "ev-intel-305",
+      "source": "intel",
+      "time": "2026-12-01T02:08:00Z",
+      "type": "ip_reputation",
+      "fields": {
+        "ip": "192.0.2.77",
+        "reputation": "unknown",
+        "org": "Example Transit Network",
+        "tags": ""
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-hr-306",
+      "source": "hr",
+      "time": "2026-12-01T02:08:10Z",
+      "type": "schedule_check",
+      "fields": {
+        "user": "avi.mizrahi",
+        "schedule": "normal",
+        "onCall": false,
+        "travelNotice": false
+      },
+      "untrustedFields": []
+    }
+  ]
+}

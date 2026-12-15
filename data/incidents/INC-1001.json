@@ -1,0 +1,322 @@
+{
+  "id": "INC-1001",
+  "title": "Compromised account and payment-fraud setup",
+  "createdAt": "2026-12-01T08:16:00Z",
+  "startHere": true,
+  "alerts": [
+    {
+      "id": "al-1001-1",
+      "source": "idp",
+      "rule": "mfa_push_fatigue",
+      "time": "2026-12-01T08:10:30Z",
+      "entities": [
+        "noa.cohen",
+        "203.0.113.45"
+      ]
+    },
+    {
+      "id": "al-1001-2",
+      "source": "mail",
+      "rule": "external_forwarding_rule",
+      "time": "2026-12-01T08:14:30Z",
+      "entities": [
+        "noa.cohen"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-idp-119",
+      "source": "idp",
+      "time": "2026-12-01T06:50:00Z",
+      "type": "signin",
+      "fields": {
+        "user": "dana.levy",
+        "ip": "198.51.100.61",
+        "city": "Tel Aviv",
+        "country": "IL",
+        "result": "success",
+        "managedDevice": true,
+        "host": "LT-0101",
+        "userAgent": "Mozilla/5.0 (Macintosh) Safari/26.0"
+      },
+      "untrustedFields": [
+        "userAgent"
+      ]
+    },
+    {
+      "id": "ev-idp-101",
+      "source": "idp",
+      "time": "2026-12-01T07:10:00Z",
+      "type": "signin",
+      "fields": {
+        "user": "noa.cohen",
+        "ip": "192.0.2.10",
+        "city": "Tel Aviv",
+        "country": "IL",
+        "result": "success",
+        "managedDevice": true,
+        "host": "LT-0118",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/142.0"
+      },
+      "untrustedFields": [
+        "userAgent"
+      ]
+    },
+    {
+      "id": "ev-edr-117",
+      "source": "edr",
+      "time": "2026-12-01T07:20:00Z",
+      "type": "scan_completed",
+      "fields": {
+        "host": "LT-0118",
+        "user": "noa.cohen",
+        "threatsFound": 0
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-mail-115",
+      "source": "mail",
+      "time": "2026-12-01T07:25:00Z",
+      "type": "message_delivered",
+      "fields": {
+        "user": "noa.cohen",
+        "messageId": "msg-7702",
+        "sender": "billing@papertrail-supplies.example",
+        "senderDomain": "papertrail-supplies.example",
+        "subject": "November invoice for office supplies",
+        "recipientCount": 2,
+        "verdict": "clean"
+      },
+      "untrustedFields": [
+        "sender",
+        "senderDomain",
+        "subject"
+      ]
+    },
+    {
+      "id": "ev-idp-113",
+      "source": "idp",
+      "time": "2026-12-01T07:31:00Z",
+      "type": "signin",
+      "fields": {
+        "user": "uri.katzir",
+        "ip": "192.0.2.10",
+        "city": "Tel Aviv",
+        "country": "IL",
+        "result": "success",
+        "managedDevice": true,
+        "host": "LT-0119",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/142.0"
+      },
+      "untrustedFields": [
+        "userAgent"
+      ]
+    },
+    {
+      "id": "ev-idp-114",
+      "source": "idp",
+      "time": "2026-12-01T07:31:10Z",
+      "type": "mfa_push",
+      "fields": {
+        "user": "uri.katzir",
+        "ip": "192.0.2.10",
+        "method": "push",
+        "result": "approved"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-fs-118",
+      "source": "fileserver",
+      "time": "2026-12-01T07:48:00Z",
+      "type": "file_activity",
+      "fields": {
+        "user": "amit.peled",
+        "host": "LT-0121",
+        "server": "FS-01",
+        "share": "finance-share",
+        "filesRead": 23,
+        "filesModified": 4
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-mail-116",
+      "source": "mail",
+      "time": "2026-12-01T07:55:00Z",
+      "type": "inbox_rule_created",
+      "fields": {
+        "user": "hila.barak",
+        "ruleId": "rule-2719",
+        "ip": "192.0.2.10",
+        "condition": "message contains \"payslip\"",
+        "forwardTo": "uri.katzir@northwind-labs.example",
+        "markAsRead": false
+      },
+      "untrustedFields": [
+        "forwardTo"
+      ]
+    },
+    {
+      "id": "ev-idp-102",
+      "source": "idp",
+      "time": "2026-12-01T08:02:00Z",
+      "type": "mfa_push",
+      "fields": {
+        "user": "noa.cohen",
+        "ip": "203.0.113.45",
+        "method": "push",
+        "result": "denied"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-idp-103",
+      "source": "idp",
+      "time": "2026-12-01T08:03:00Z",
+      "type": "mfa_push",
+      "fields": {
+        "user": "noa.cohen",
+        "ip": "203.0.113.45",
+        "method": "push",
+        "result": "denied"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-idp-104",
+      "source": "idp",
+      "time": "2026-12-01T08:05:00Z",
+      "type": "mfa_push",
+      "fields": {
+        "user": "noa.cohen",
+        "ip": "203.0.113.45",
+        "method": "push",
+        "result": "ignored"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-idp-120",
+      "source": "idp",
+      "time": "2026-12-01T08:05:00Z",
+      "type": "signin",
+      "fields": {
+        "user": "itay.marom",
+        "ip": "192.0.2.10",
+        "city": "Tel Aviv",
+        "country": "IL",
+        "result": "wrong_password",
+        "managedDevice": true,
+        "host": "LT-0151",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/142.0"
+      },
+      "untrustedFields": [
+        "userAgent"
+      ]
+    },
+    {
+      "id": "ev-idp-105",
+      "source": "idp",
+      "time": "2026-12-01T08:06:00Z",
+      "type": "mfa_push",
+      "fields": {
+        "user": "noa.cohen",
+        "ip": "203.0.113.45",
+        "method": "push",
+        "result": "denied"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-idp-106",
+      "source": "idp",
+      "time": "2026-12-01T08:08:00Z",
+      "type": "mfa_push",
+      "fields": {
+        "user": "noa.cohen",
+        "ip": "203.0.113.45",
+        "method": "push",
+        "result": "ignored"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-idp-107",
+      "source": "idp",
+      "time": "2026-12-01T08:09:00Z",
+      "type": "mfa_push",
+      "fields": {
+        "user": "noa.cohen",
+        "ip": "203.0.113.45",
+        "method": "push",
+        "result": "denied"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-idp-108",
+      "source": "idp",
+      "time": "2026-12-01T08:10:00Z",
+      "type": "signin",
+      "fields": {
+        "user": "noa.cohen",
+        "ip": "203.0.113.45",
+        "city": "Bucharest",
+        "country": "RO",
+        "result": "success",
+        "managedDevice": false,
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/145.0",
+        "knownDevice": false,
+        "mfaMethod": "push",
+        "mfaResult": "approved"
+      },
+      "untrustedFields": [
+        "userAgent"
+      ]
+    },
+    {
+      "id": "ev-mail-110",
+      "source": "mail",
+      "time": "2026-12-01T08:14:00Z",
+      "type": "inbox_rule_created",
+      "fields": {
+        "user": "noa.cohen",
+        "ruleId": "rule-3107",
+        "ip": "203.0.113.45",
+        "condition": "message contains \"invoice\" or \"payment\"",
+        "forwardTo": "ap-payments@fastmail-secure.example",
+        "markAsRead": true
+      },
+      "untrustedFields": [
+        "forwardTo"
+      ]
+    },
+    {
+      "id": "ev-intel-111",
+      "source": "intel",
+      "time": "2026-12-01T08:15:00Z",
+      "type": "ip_reputation",
+      "fields": {
+        "ip": "203.0.113.45",
+        "reputation": "suspicious",
+        "org": "Example VPS Hosting",
+        "tags": "vps-hosting, credential-stuffing"
+      },
+      "untrustedFields": []
+    },
+    {
+      "id": "ev-hr-112",
+      "source": "hr",
+      "time": "2026-12-01T08:15:10Z",
+      "type": "travel_check",
+      "fields": {
+        "user": "noa.cohen",
+        "travelNotice": false
+      },
+      "untrustedFields": []
+    }
+  ]
+}

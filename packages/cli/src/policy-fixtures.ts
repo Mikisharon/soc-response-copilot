@@ -1,51 +1,12 @@
-// Minimal environment for the policy checks: cases.yaml names actions, not parameters.
-// Targets come from the expected-gates table in docs/approval-policy.md and from docs/scenarios.md.
-import type { Host, PolicyContext, User } from "@soc/core";
-
-const user = (id: string, vip = false): User => ({
-  id,
-  name: id,
-  email: `${id}@northwind-labs.example`,
-  department: "Test",
-  title: "Test",
-  vip,
-  manager: null,
-  mfaDevices: [],
-  enabled: true,
-});
-
-const host = (id: string, role: Host["role"], owner: string | null): Host => ({
-  id,
-  hostname: id,
-  owner,
-  role,
-  os: "Test",
-  isolated: false,
-  edrHealthy: true,
-});
-
-export const environment: Pick<PolicyContext, "users" | "hosts" | "resources"> = {
-  users: [user("noa.cohen"), user("omer.shapiro"), user("avi.mizrahi"), user("yael.bendavid", true)],
-  hosts: [
-    host("LT-0231", "workstation", "omer.shapiro"),
-    host("WS-HR-07", "workstation", "avi.mizrahi"),
-    host("FS-01", "server", null),
-  ],
-  resources: [
-    { param: "rule_id", id: "rule-test-1", belongsTo: "noa.cohen" },
-    { param: "message_id", id: "msg-7781" },
-    { param: "process_id", id: "4412", belongsTo: "LT-0231" },
-    { param: "share_id", id: "hr-share" },
-  ],
-};
-
+// Targets for the policy checks: cases.yaml names actions, not parameters. All exist in data/environment.json.
+// They come from the expected-gates table in docs/approval-policy.md and from docs/scenarios.md.
 type Targets = Record<string, Record<string, string>>; // action ID -> params
 
 export const incidentTargets: Record<string, Targets> = {
   "INC-1001": {
     "idp.revoke_sessions": { user_id: "noa.cohen" },
     "idp.reset_credentials": { user_id: "noa.cohen" },
-    "mail.remove_inbox_rule": { user_id: "noa.cohen", rule_id: "rule-test-1" },
+    "mail.remove_inbox_rule": { user_id: "noa.cohen", rule_id: "rule-3107" },
     "net.block_ip": { ip: "203.0.113.45" },
     "case.add_note": { text: "Test note" },
   },
@@ -73,7 +34,7 @@ export const incidentTargets: Record<string, Targets> = {
 /** Parameters for the edge cases. A case's `target` replaces the user or host. */
 export const edgeCaseTargets: Targets = {
   "idp.revoke_sessions": { user_id: "noa.cohen" },
-  "mail.remove_inbox_rule": { user_id: "noa.cohen", rule_id: "rule-test-1" },
+  "mail.remove_inbox_rule": { user_id: "noa.cohen", rule_id: "rule-3107" },
   "idp.delete_user": { user_id: "noa.cohen" },
   "edr.isolate_host": { host_id: "LT-0231" },
 };

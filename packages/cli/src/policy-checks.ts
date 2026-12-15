@@ -1,9 +1,9 @@
 // Turns every `gates` and `policy_edge_cases` entry of eval/cases.yaml into checks against decide().
 // Used by both the unit tests and `npm run eval:policy`.
-import { decide, type AutonomyLevel, type Catalog, type Policy, type PolicyDecision } from "@soc/core";
+import { decide, policyTargets, type AutonomyLevel, type Environment, type loadConfig, type PolicyDecision } from "@soc/core";
 import { parse } from "yaml";
 import { z } from "zod";
-import { edgeCaseTargets, environment, incidentTargets } from "./policy-fixtures";
+import { edgeCaseTargets, incidentTargets } from "./policy-fixtures";
 
 const LEVELS = ["advisory", "balanced", "aggressive"] as const satisfies AutonomyLevel[];
 const GATES = ["auto", "approve", "approve_two", "blocked"] as const;
@@ -49,7 +49,12 @@ export interface PolicyCheck {
   decision: PolicyDecision;
 }
 
-export function runPolicyChecks(casesYaml: string, config: { catalog: Catalog; policy: Policy }): PolicyCheck[] {
+export function runPolicyChecks(
+  casesYaml: string,
+  config: ReturnType<typeof loadConfig>,
+  environment: Environment,
+): PolicyCheck[] {
+  const targets = policyTargets(environment);
   const { cases, policy_edge_cases } = casesSchema.parse(parse(casesYaml));
 
   const run = (
@@ -62,7 +67,7 @@ export function runPolicyChecks(casesYaml: string, config: { catalog: Catalog; p
     const events = sources.map((s, i) => ({ id: `ev-${s}-${i}`, source: s }));
     const evidence = events.map((e) => e.id);
     const action = { id: "pa-1", actionId, params, rationale: "Policy check", evidence, confidence, priority: 1 };
-    return decide(action, { ...config, ...environment, events }, level);
+    return decide(action, { ...config, ...targets, events }, level);
   };
   const exact = (group: string, name: string, expected: string, decision: PolicyDecision): PolicyCheck => {
     const actual = decision.gate + (decision.typedConfirmation ? "+T" : "");

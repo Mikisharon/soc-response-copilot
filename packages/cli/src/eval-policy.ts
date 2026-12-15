@@ -1,10 +1,10 @@
 // npm run eval:policy — evaluation layer 1 (eval/README.md). Exits non-zero unless every check passes.
-import { loadConfig } from "@soc/core";
+import { loadConfig, parseEnvironment } from "@soc/core";
 import { runPolicyChecks } from "./policy-checks";
 import { readRepoFile } from "./repo";
 
 const config = loadConfig(readRepoFile);
-const checks = runPolicyChecks(readRepoFile("eval/cases.yaml"), config);
+const checks = runPolicyChecks(readRepoFile("eval/cases.yaml"), config, parseEnvironment(readRepoFile("data/environment.json")));
 
 console.log(`Policy evaluation: ${config.catalog.version}, ${config.policy.version}`);
 let heading = "";
