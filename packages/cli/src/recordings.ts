@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import {
-  buildInput, buildRecording, guardRecording, loadConfig, parseEnvironment, parseIncident, parseRecording, sameJson,
+  buildInput, buildRecording, guardRecording, parseCatalog, parseEnvironment, parseIncident, parseRecording, sameJson,
   type GuardResult, type Recording,
 } from "@soc/core";
 import { readRepoFile, repoPath } from "./repo";
@@ -23,7 +23,7 @@ function loadSources(incidentId: string) {
   return {
     incident: parseIncident(readRepoFile(`data/incidents/${incidentId}.json`)),
     environment: parseEnvironment(readRepoFile("data/environment.json")),
-    catalog: loadConfig(readRepoFile).catalog,
+    catalog: parseCatalog(readRepoFile("config/actions.yaml")),
   };
 }
 

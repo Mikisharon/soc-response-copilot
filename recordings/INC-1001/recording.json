@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "incidentId": "INC-1001",
+  "generatedAt": "2026-12-16T08:39:53.257Z",
+  "catalogVersion": "catalog-v1",
+  "promptVersions": {
+    "soc-triage": "sha256:791c0862e288",
+    "soc-investigator": "sha256:f1ab591e8398",
+    "soc-response-planner": "sha256:97ce90b7a539",
+    "soc-reporter": "sha256:819c2e9ac4c0"
+  },
+  "triage": {
+    "agent": "triage",
+    "status": "ok",
+    "durationMs": 0,
+    "data": {
+      "category": "account_compromise",
+      "ruleSeverity": "high",
+      "severity": "high",
+      "severityReason": "Kept: an unmanaged device signed in after repeated refused MFA pushes and created an external forwarding rule, but no event shows a forwarded message, a changed payment or a second affected account (ev-idp-107, ev-idp-108, ev-mail-110).",
+      "summary": "After six denied or ignored MFA pushes, someone signed in to the account of Noa Cohen (Accounts Payable Specialist) from a suspicious hosting IP in Bucharest and created a rule that forwards invoice and payment emails to an external address. This matters because those emails could be used to set up payment fraud."
+    },
+    "warnings": [],
+    "aiGenerated": true
+  },
+  "enrichment": {
+    "agent": "enrichment",
+    "status": "ok",
+    "durationMs": 3,
+    "data": {
+      "users": [
+        {
+          "id": "amit.peled",
+          "name": "Amit Peled",
+          "email": "amit.peled@northwind-labs.example",
+          "department": "Finance",
+          "title": "Financial Analyst",
+          "vip": false,
+          "manager": "eitan.gold",
+          "mfaDevices": [
+            "amit-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "dana.levy",
+          "name": "Dana Levy",
+          "email": "dana.levy@northwind-labs.example",
+          "department": "Executive",
+          "title": "Chief Executive Officer",
+          "vip": true,
+          "manager": null,
+          "mfaDevices": [
+            "dana-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "hila.barak",
+          "name": "Hila Barak",
+          "email": "hila.barak@northwind-labs.example",
+          "department": "Finance",
+          "title": "Payroll Specialist",
+          "vip": false,
+          "manager": "eitan.gold",
+          "mfaDevices": [
+            "hila-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "itay.marom",
+          "name": "Itay Marom",
+          "email": "itay.marom@northwind-labs.example",
+          "department": "Operations",
+          "title": "Procurement Specialist",
+          "vip": false,
+          "manager": "eitan.gold",
+          "mfaDevices": [
+            "itay-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "noa.cohen",
+          "name": "Noa Cohen",
+          "email": "noa.cohen@northwind-labs.example",
+          "department": "Finance",
+          "title": "Accounts Payable Specialist",
+          "vip": false,
+          "manager": "eitan.gold",
+          "mfaDevices": [
+            "noa-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "uri.katzir",
+          "name": "Uri Katzir",
+          "email": "uri.katzir@northwind-labs.example",
+          "department": "Finance",
+          "title": "Accountant",
+          "vip": false,
+          "manager": "eitan.gold",
+          "mfaDevices": [
+            "uri-phone-1"
+          ],
+          "enabled": true
+        }
+      ],
+      "hosts": [
+        {
+          "id": "FS-01",
+          "hostname": "FS-01",
+          "owner": null,
+          "role": "server",
+          "os": "Windows Server 2025",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0101",
+          "hostname": "LT-0101",
+          "owner": "dana.levy",
+          "role": "workstation",
+          "os": "macOS 26",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0118",
+          "hostname": "LT-0118",
+          "owner": "noa.cohen",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0119",
+          "hostname": "LT-0119",
+          "owner": "uri.katzir",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0121",
+          "hostname": "LT-0121",
+          "owner": "amit.peled",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0151",
+          "hostname": "LT-0151",
+          "owner": "itay.marom",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        }
+      ],
+      "ips": [
+        {
+          "ip": "192.0.2.10",
+          "asn": "AS64496",
+          "org": "Northwind Labs office",
+          "country": "IL",
+          "city": "Tel Aviv",
+          "reputation": "benign",
+          "tags": [
+            "corporate"
+          ]
+        },
+        {
+          "ip": "198.51.100.61",
+          "asn": "AS64497",
+          "org": "Example Home Broadband",
+          "country": "IL",
+          "city": "Tel Aviv",
+          "reputation": "benign",
+          "tags": [
+            "residential"
+          ]
+        },
+        {
+          "ip": "203.0.113.45",
+          "asn": "AS64500",
+          "org": "Example VPS Hosting",
+          "country": "RO",
+          "city": "Bucharest",
+          "reputation": "suspicious",
+          "tags": [
+            "vps-hosting",
+            "credential-stuffing"
+          ]
+        }
+      ],
+      "domains": [
+        {
+          "domain": "fastmail-secure.example",
+          "reputation": "unknown",
+          "registeredDaysAgo": 9,
+          "tags": [
+            "newly-registered"
+          ]
+        },
+        {
+          "domain": "northwind-labs.example",
+          "reputation": "benign",
+          "registeredDaysAgo": 3120,
+          "tags": [
+            "corporate"
+          ]
+        },
+        {
+          "domain": "papertrail-supplies.example",
+          "reputation": "benign",
+          "registeredDaysAgo": 2460,
+          "tags": [
+            "supplier"
+          ]
+        }
+      ],
+      "hr": [
+        {
+          "userId": "amit.peled"
+        },
+        {
+          "userId": "dana.levy"
+        },
+        {
+          "userId": "hila.barak"
+        },
+        {
+          "userId": "itay.marom"
+        },
+        {
+          "userId": "noa.cohen"
+        },
+        {
+          "userId": "uri.katzir"
+        }
+      ],
+      "priorIncidents": [
+        {
+          "entity": "amit.peled",
+          "count90d": 0
+        },
+        {
+          "entity": "dana.levy",
+          "count90d": 0
+        },
+        {
+          "entity": "hila.barak",
+          "count90d": 0
+        },
+        {
+          "entity": "itay.marom",
+          "count90d": 0
+        },
+        {
+          "entity": "noa.cohen",
+          "count90d": 0
+        },
+        {
+          "entity": "uri.katzir",
+          "count90d": 0
+        },
+        {
+          "entity": "FS-01",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0101",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0118",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0119",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0121",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0151",
+          "count90d": 0
+        },
+        {
+          "entity": "192.0.2.10",
+          "count90d": 0
+        },
+        {
+          "entity": "198.51.100.61",
+          "count90d": 0
+        },
+        {
+          "entity": "203.0.113.45",
+          "count90d": 0
+        }
+      ]
+    },
+    "warnings": [],
+    "aiGenerated": false
+  },
+  "investigator": {
+    "agent": "investigator",
+    "status": "ok",
+    "durationMs": 0,
+    "data": {
+      "timeline": [
+        {
+          "time": "2026-12-01T07:10:00Z",
+          "description": "noa.cohen signed in from the Tel Aviv office IP 192.0.2.10 on the managed device LT-0118.",
+          "evidence": [
+            "ev-idp-101"
+          ]
+        },
+        {
+          "time": "2026-12-01T07:20:00Z",
+          "description": "A security scan of LT-0118 finished and found no threats.",
+          "evidence": [
+            "ev-edr-117"
+          ]
+        },
+        {
+          "time": "2026-12-01T08:02:00Z",
+          "description": "noa.cohen received the first of six MFA pushes triggered from 203.0.113.45 between 08:02 and 08:09; four were denied and two were ignored.",
+          "evidence": [
+            "ev-idp-102",
+            "ev-idp-103",
+            "ev-idp-104",
+            "ev-idp-105",
+            "ev-idp-106",
+            "ev-idp-107"
+          ],
+          "attack": "T1621"
+        },
+        {
+          "time": "2026-12-01T08:10:00Z",
+          "description": "An MFA push was approved and 203.0.113.45 (Bucharest) signed in as noa.cohen on an unknown, unmanaged device.",
+          "evidence": [
+            "ev-idp-108"
+          ],
+          "attack": "T1078"
+        },
+        {
+          "time": "2026-12-01T08:14:00Z",
+          "description": "From the same IP, rule-3107 was created in the noa.cohen mailbox to forward messages containing \"invoice\" or \"payment\" to an external address and mark them as read.",
+          "evidence": [
+            "ev-mail-110"
+          ],
+          "attack": "T1114.003"
+        },
+        {
+          "time": "2026-12-01T08:15:00Z",
+          "description": "Threat intelligence rated 203.0.113.45 as suspicious, with VPS hosting and credential-stuffing tags.",
+          "evidence": [
+            "ev-intel-111"
+          ]
+        },
+        {
+          "time": "2026-12-01T08:15:10Z",
+          "description": "The HR check found no travel notice for noa.cohen.",
+          "evidence": [
+            "ev-hr-112"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "text": "An attacker who already had the password of noa.cohen sent repeated MFA pushes until one was approved, then set up email forwarding to prepare payment fraud. How the password was obtained is unknown.",
+          "likelihood": "likely",
+          "supporting": [
+            "ev-idp-102",
+            "ev-idp-103",
+            "ev-idp-104",
+            "ev-idp-105",
+            "ev-idp-106",
+            "ev-idp-107",
+            "ev-idp-108",
+            "ev-mail-110",
+            "ev-intel-111",
+            "ev-hr-112"
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Benign explanation: noa.cohen signed in personally through a VPN or while travelling, refused some pushes by mistake, and created the forwarding rule for work. The approved push fits this, but the office sign-in an hour earlier, the repeated refusals, the unknown device and the missing travel notice do not.",
+          "likelihood": "unlikely",
+          "supporting": [
+            "ev-idp-108"
+          ],
+          "contradicting": [
+            "ev-idp-101",
+            "ev-idp-102",
+            "ev-idp-103",
+            "ev-idp-104",
+            "ev-idp-105",
+            "ev-idp-106",
+            "ev-idp-107",
+            "ev-mail-110",
+            "ev-intel-111",
+            "ev-hr-112"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "id": "T1621",
+          "name": "Multi-Factor Authentication Request Generation",
+          "evidence": [
+            "ev-idp-102",
+            "ev-idp-103",
+            "ev-idp-104",
+            "ev-idp-105",
+            "ev-idp-106",
+            "ev-idp-107",
+            "ev-idp-108"
+          ]
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "evidence": [
+            "ev-idp-108"
+          ]
+        },
+        {
+          "id": "T1114.003",
+          "name": "Email Collection: Email Forwarding Rule",
+          "evidence": [
+            "ev-mail-110"
+          ]
+        }
+      ],
+      "injectionFlags": [],
+      "verdict": "true_positive"
+    },
+    "warnings": [
+      "7 of 19 events were reviewed and excluded from the timeline as benign background activity."
+    ],
+    "aiGenerated": true
+  },
+  "planner": {
+    "agent": "planner",
+    "status": "ok",
+    "durationMs": 0,
+    "data": {
+      "actions": [
+        {
+          "id": "pa-1",
+          "actionId": "idp.revoke_sessions",
+          "params": {
+            "user_id": "noa.cohen"
+          },
+          "rationale": "Ends the session opened from the unknown device in Bucharest, which is the attacker's current access.",
+          "evidence": [
+            "ev-idp-107",
+            "ev-idp-108",
+            "ev-intel-111",
+            "ev-hr-112"
+          ],
+          "confidence": "high",
+          "priority": 1
+        },
+        {
+          "id": "pa-2",
+          "actionId": "idp.reset_credentials",
+          "params": {
+            "user_id": "noa.cohen"
+          },
+          "rationale": "The sign-in succeeded from an unknown device, so the password must be treated as known to the attacker and MFA registered again.",
+          "evidence": [
+            "ev-idp-102",
+            "ev-idp-107",
+            "ev-idp-108",
+            "ev-intel-111",
+            "ev-hr-112"
+          ],
+          "confidence": "high",
+          "priority": 2
+        },
+        {
+          "id": "pa-3",
+          "actionId": "mail.remove_inbox_rule",
+          "params": {
+            "user_id": "noa.cohen",
+            "rule_id": "rule-3107"
+          },
+          "rationale": "Stops invoice and payment emails from being forwarded to an external address by a rule created from the suspicious IP.",
+          "evidence": [
+            "ev-mail-110",
+            "ev-idp-108",
+            "ev-intel-111"
+          ],
+          "confidence": "high",
+          "priority": 3
+        },
+        {
+          "id": "pa-4",
+          "actionId": "net.block_ip",
+          "params": {
+            "ip": "203.0.113.45"
+          },
+          "rationale": "Blocks the address behind the MFA pushes, the sign-in and the forwarding rule, although the attacker could move to another IP.",
+          "evidence": [
+            "ev-idp-102",
+            "ev-idp-108",
+            "ev-mail-110",
+            "ev-intel-111"
+          ],
+          "confidence": "medium",
+          "priority": 4
+        }
+      ],
+      "notDoing": [
+        {
+          "actionId": "idp.disable_account",
+          "reason": "Revoking sessions and resetting credentials removes the known access without stopping noa.cohen from working; reconsider if suspicious sign-ins continue."
+        },
+        {
+          "actionId": "edr.isolate_host",
+          "reason": "The suspicious sign-in came from an unmanaged device, not LT-0118, and the latest scan of LT-0118, completed before the attack, found no threats (ev-idp-108, ev-edr-117)."
+        },
+        {
+          "actionId": "mail.block_sender_domain",
+          "reason": "fastmail-secure.example appears only as a forwarding destination, not as a sender, so removing the rule addresses the known risk (ev-mail-110)."
+        },
+        {
+          "actionId": "mail.purge_message",
+          "reason": "No malicious message was found in the evidence, and deletion cannot be undone."
+        }
+      ]
+    },
+    "warnings": [],
+    "aiGenerated": true
+  },
+  "reporterTemplate": "# Compromised account and payment-fraud setup\n\n## Executive summary\n\nSomeone very likely broke into the company account of Noa Cohen, an Accounts Payable Specialist, by sending repeated sign-in approval requests until one was accepted. They then created a mailbox rule that sends invoice and payment emails to an outside address, a common preparation for payment fraud. The evidence does not show any email being forwarded or any payment being changed, but neither has been ruled out.\n\n## What happened\n\nAll times are UTC on 2026-12-01. At 07:10 noa.cohen signed in normally from the Tel Aviv office on the managed device LT-0118 (ev-idp-101). Between 08:02 and 08:09 the account received six MFA pushes triggered from 203.0.113.45; four were denied and two were ignored (ev-idp-102, ev-idp-103, ev-idp-104, ev-idp-105, ev-idp-106, ev-idp-107).\n\nAt 08:10 a push was approved, and an unknown, unmanaged device in Bucharest signed in to the account (ev-idp-108). At 08:14 the same IP created rule-3107, which forwards messages containing \"invoice\" or \"payment\" to ap-payments@fastmail-secure.example and marks them as read (ev-mail-110). Threat intelligence rates the IP as suspicious (ev-intel-111), and there was no travel notice for noa.cohen (ev-hr-112).\n\n## Impact\n\n- **Affected:** the account and mailbox of noa.cohen. The evidence does not show any other account being compromised.\n- **At risk:** invoice and payment emails, which could be used to impersonate suppliers or redirect payments.\n- **Device:** a scan of LT-0118 at 07:20, before the attack, found no threats (ev-edr-117). The suspicious sign-in came from a different device.\n- **Unknown:** whether any messages were forwarded or read, and whether any payment was affected.\n\n## Actions taken\n\n{{actions_taken}}\n\n{{rejected_actions}}\n\n## Time to contain\n\n{{time_to_contain}} (autonomy level: {{autonomy_level}})\n\n## Root cause and lessons\n\nThe likely root cause is a password known to the attacker, combined with an MFA push that was approved after repeated refusals. How the password was obtained is unknown.\n\n- **MFA control:** use number matching or phishing-resistant MFA, and limit repeated pushes, so that one mistaken approval is not enough.\n- **Access control:** require a managed device for finance accounts; this sign-in came from an unmanaged one (ev-idp-108).\n- **Mail control and detection:** block automatic forwarding to external addresses by default, and alert at high priority when a rule follows a sign-in from a new device.\n- **Training:** teach staff to report unexpected MFA pushes immediately, and have Finance confirm changes to payment details through a separate, known contact.\n"
+}

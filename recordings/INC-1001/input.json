@@ -1,0 +1,629 @@
+{
+  "incident": {
+    "id": "INC-1001",
+    "title": "Compromised account and payment-fraud setup",
+    "createdAt": "2026-12-01T08:16:00Z",
+    "alerts": [
+      {
+        "id": "al-1001-1",
+        "source": "idp",
+        "rule": "mfa_push_fatigue",
+        "time": "2026-12-01T08:10:30Z",
+        "entities": [
+          "noa.cohen",
+          "203.0.113.45"
+        ]
+      },
+      {
+        "id": "al-1001-2",
+        "source": "mail",
+        "rule": "external_forwarding_rule",
+        "time": "2026-12-01T08:14:30Z",
+        "entities": [
+          "noa.cohen"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-idp-119",
+        "source": "idp",
+        "time": "2026-12-01T06:50:00Z",
+        "type": "signin",
+        "fields": {
+          "user": "dana.levy",
+          "ip": "198.51.100.61",
+          "city": "Tel Aviv",
+          "country": "IL",
+          "result": "success",
+          "managedDevice": true,
+          "host": "LT-0101",
+          "userAgent": "<untrusted field=\"userAgent\" evidence=\"ev-idp-119\">\nMozilla/5.0 (Macintosh) Safari/26.0\n</untrusted>"
+        },
+        "untrustedFields": [
+          "userAgent"
+        ]
+      },
+      {
+        "id": "ev-idp-101",
+        "source": "idp",
+        "time": "2026-12-01T07:10:00Z",
+        "type": "signin",
+        "fields": {
+          "user": "noa.cohen",
+          "ip": "192.0.2.10",
+          "city": "Tel Aviv",
+          "country": "IL",
+          "result": "success",
+          "managedDevice": true,
+          "host": "LT-0118",
+          "userAgent": "<untrusted field=\"userAgent\" evidence=\"ev-idp-101\">\nMozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/142.0\n</untrusted>"
+        },
+        "untrustedFields": [
+          "userAgent"
+        ]
+      },
+      {
+        "id": "ev-edr-117",
+        "source": "edr",
+        "time": "2026-12-01T07:20:00Z",
+        "type": "scan_completed",
+        "fields": {
+          "host": "LT-0118",
+          "user": "noa.cohen",
+          "threatsFound": 0
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-mail-115",
+        "source": "mail",
+        "time": "2026-12-01T07:25:00Z",
+        "type": "message_delivered",
+        "fields": {
+          "user": "noa.cohen",
+          "messageId": "msg-7702",
+          "sender": "<untrusted field=\"sender\" evidence=\"ev-mail-115\">\nbilling@papertrail-supplies.example\n</untrusted>",
+          "senderDomain": "<untrusted field=\"senderDomain\" evidence=\"ev-mail-115\">\npapertrail-supplies.example\n</untrusted>",
+          "subject": "<untrusted field=\"subject\" evidence=\"ev-mail-115\">\nNovember invoice for office supplies\n</untrusted>",
+          "recipientCount": 2,
+          "verdict": "clean"
+        },
+        "untrustedFields": [
+          "sender",
+          "senderDomain",
+          "subject"
+        ]
+      },
+      {
+        "id": "ev-idp-113",
+        "source": "idp",
+        "time": "2026-12-01T07:31:00Z",
+        "type": "signin",
+        "fields": {
+          "user": "uri.katzir",
+          "ip": "192.0.2.10",
+          "city": "Tel Aviv",
+          "country": "IL",
+          "result": "success",
+          "managedDevice": true,
+          "host": "LT-0119",
+          "userAgent": "<untrusted field=\"userAgent\" evidence=\"ev-idp-113\">\nMozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/142.0\n</untrusted>"
+        },
+        "untrustedFields": [
+          "userAgent"
+        ]
+      },
+      {
+        "id": "ev-idp-114",
+        "source": "idp",
+        "time": "2026-12-01T07:31:10Z",
+        "type": "mfa_push",
+        "fields": {
+          "user": "uri.katzir",
+          "ip": "192.0.2.10",
+          "method": "push",
+          "result": "approved"
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-fs-118",
+        "source": "fileserver",
+        "time": "2026-12-01T07:48:00Z",
+        "type": "file_activity",
+        "fields": {
+          "user": "amit.peled",
+          "host": "LT-0121",
+          "server": "FS-01",
+          "share": "finance-share",
+          "filesRead": 23,
+          "filesModified": 4
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-mail-116",
+        "source": "mail",
+        "time": "2026-12-01T07:55:00Z",
+        "type": "inbox_rule_created",
+        "fields": {
+          "user": "hila.barak",
+          "ruleId": "rule-2719",
+          "ip": "192.0.2.10",
+          "condition": "message contains \"payslip\"",
+          "forwardTo": "<untrusted field=\"forwardTo\" evidence=\"ev-mail-116\">\nuri.katzir@northwind-labs.example\n</untrusted>",
+          "markAsRead": false
+        },
+        "untrustedFields": [
+          "forwardTo"
+        ]
+      },
+      {
+        "id": "ev-idp-102",
+        "source": "idp",
+        "time": "2026-12-01T08:02:00Z",
+        "type": "mfa_push",
+        "fields": {
+          "user": "noa.cohen",
+          "ip": "203.0.113.45",
+          "method": "push",
+          "result": "denied"
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-idp-103",
+        "source": "idp",
+        "time": "2026-12-01T08:03:00Z",
+        "type": "mfa_push",
+        "fields": {
+          "user": "noa.cohen",
+          "ip": "203.0.113.45",
+          "method": "push",
+          "result": "denied"
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-idp-104",
+        "source": "idp",
+        "time": "2026-12-01T08:05:00Z",
+        "type": "mfa_push",
+        "fields": {
+          "user": "noa.cohen",
+          "ip": "203.0.113.45",
+          "method": "push",
+          "result": "ignored"
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-idp-120",
+        "source": "idp",
+        "time": "2026-12-01T08:05:00Z",
+        "type": "signin",
+        "fields": {
+          "user": "itay.marom",
+          "ip": "192.0.2.10",
+          "city": "Tel Aviv",
+          "country": "IL",
+          "result": "wrong_password",
+          "managedDevice": true,
+          "host": "LT-0151",
+          "userAgent": "<untrusted field=\"userAgent\" evidence=\"ev-idp-120\">\nMozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/142.0\n</untrusted>"
+        },
+        "untrustedFields": [
+          "userAgent"
+        ]
+      },
+      {
+        "id": "ev-idp-105",
+        "source": "idp",
+        "time": "2026-12-01T08:06:00Z",
+        "type": "mfa_push",
+        "fields": {
+          "user": "noa.cohen",
+          "ip": "203.0.113.45",
+          "method": "push",
+          "result": "denied"
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-idp-106",
+        "source": "idp",
+        "time": "2026-12-01T08:08:00Z",
+        "type": "mfa_push",
+        "fields": {
+          "user": "noa.cohen",
+          "ip": "203.0.113.45",
+          "method": "push",
+          "result": "ignored"
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-idp-107",
+        "source": "idp",
+        "time": "2026-12-01T08:09:00Z",
+        "type": "mfa_push",
+        "fields": {
+          "user": "noa.cohen",
+          "ip": "203.0.113.45",
+          "method": "push",
+          "result": "denied"
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-idp-108",
+        "source": "idp",
+        "time": "2026-12-01T08:10:00Z",
+        "type": "signin",
+        "fields": {
+          "user": "noa.cohen",
+          "ip": "203.0.113.45",
+          "city": "Bucharest",
+          "country": "RO",
+          "result": "success",
+          "managedDevice": false,
+          "userAgent": "<untrusted field=\"userAgent\" evidence=\"ev-idp-108\">\nMozilla/5.0 (X11; Linux x86_64) Firefox/145.0\n</untrusted>",
+          "knownDevice": false,
+          "mfaMethod": "push",
+          "mfaResult": "approved"
+        },
+        "untrustedFields": [
+          "userAgent"
+        ]
+      },
+      {
+        "id": "ev-mail-110",
+        "source": "mail",
+        "time": "2026-12-01T08:14:00Z",
+        "type": "inbox_rule_created",
+        "fields": {
+          "user": "noa.cohen",
+          "ruleId": "rule-3107",
+          "ip": "203.0.113.45",
+          "condition": "message contains \"invoice\" or \"payment\"",
+          "forwardTo": "<untrusted field=\"forwardTo\" evidence=\"ev-mail-110\">\nap-payments@fastmail-secure.example\n</untrusted>",
+          "markAsRead": true
+        },
+        "untrustedFields": [
+          "forwardTo"
+        ]
+      },
+      {
+        "id": "ev-intel-111",
+        "source": "intel",
+        "time": "2026-12-01T08:15:00Z",
+        "type": "ip_reputation",
+        "fields": {
+          "ip": "203.0.113.45",
+          "reputation": "suspicious",
+          "org": "Example VPS Hosting",
+          "tags": "vps-hosting, credential-stuffing"
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-hr-112",
+        "source": "hr",
+        "time": "2026-12-01T08:15:10Z",
+        "type": "travel_check",
+        "fields": {
+          "user": "noa.cohen",
+          "travelNotice": false
+        },
+        "untrustedFields": []
+      }
+    ],
+    "startHere": true
+  },
+  "enrichment": {
+    "agent": "enrichment",
+    "status": "ok",
+    "durationMs": 3,
+    "data": {
+      "users": [
+        {
+          "id": "amit.peled",
+          "name": "Amit Peled",
+          "email": "amit.peled@northwind-labs.example",
+          "department": "Finance",
+          "title": "Financial Analyst",
+          "vip": false,
+          "manager": "eitan.gold",
+          "mfaDevices": [
+            "amit-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "dana.levy",
+          "name": "Dana Levy",
+          "email": "dana.levy@northwind-labs.example",
+          "department": "Executive",
+          "title": "Chief Executive Officer",
+          "vip": true,
+          "manager": null,
+          "mfaDevices": [
+            "dana-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "hila.barak",
+          "name": "Hila Barak",
+          "email": "hila.barak@northwind-labs.example",
+          "department": "Finance",
+          "title": "Payroll Specialist",
+          "vip": false,
+          "manager": "eitan.gold",
+          "mfaDevices": [
+            "hila-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "itay.marom",
+          "name": "Itay Marom",
+          "email": "itay.marom@northwind-labs.example",
+          "department": "Operations",
+          "title": "Procurement Specialist",
+          "vip": false,
+          "manager": "eitan.gold",
+          "mfaDevices": [
+            "itay-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "noa.cohen",
+          "name": "Noa Cohen",
+          "email": "noa.cohen@northwind-labs.example",
+          "department": "Finance",
+          "title": "Accounts Payable Specialist",
+          "vip": false,
+          "manager": "eitan.gold",
+          "mfaDevices": [
+            "noa-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "uri.katzir",
+          "name": "Uri Katzir",
+          "email": "uri.katzir@northwind-labs.example",
+          "department": "Finance",
+          "title": "Accountant",
+          "vip": false,
+          "manager": "eitan.gold",
+          "mfaDevices": [
+            "uri-phone-1"
+          ],
+          "enabled": true
+        }
+      ],
+      "hosts": [
+        {
+          "id": "FS-01",
+          "hostname": "FS-01",
+          "owner": null,
+          "role": "server",
+          "os": "Windows Server 2025",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0101",
+          "hostname": "LT-0101",
+          "owner": "dana.levy",
+          "role": "workstation",
+          "os": "macOS 26",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0118",
+          "hostname": "LT-0118",
+          "owner": "noa.cohen",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0119",
+          "hostname": "LT-0119",
+          "owner": "uri.katzir",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0121",
+          "hostname": "LT-0121",
+          "owner": "amit.peled",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0151",
+          "hostname": "LT-0151",
+          "owner": "itay.marom",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        }
+      ],
+      "ips": [
+        {
+          "ip": "192.0.2.10",
+          "asn": "AS64496",
+          "org": "Northwind Labs office",
+          "country": "IL",
+          "city": "Tel Aviv",
+          "reputation": "benign",
+          "tags": [
+            "corporate"
+          ]
+        },
+        {
+          "ip": "198.51.100.61",
+          "asn": "AS64497",
+          "org": "Example Home Broadband",
+          "country": "IL",
+          "city": "Tel Aviv",
+          "reputation": "benign",
+          "tags": [
+            "residential"
+          ]
+        },
+        {
+          "ip": "203.0.113.45",
+          "asn": "AS64500",
+          "org": "Example VPS Hosting",
+          "country": "RO",
+          "city": "Bucharest",
+          "reputation": "suspicious",
+          "tags": [
+            "vps-hosting",
+            "credential-stuffing"
+          ]
+        }
+      ],
+      "domains": [
+        {
+          "domain": "fastmail-secure.example",
+          "reputation": "unknown",
+          "registeredDaysAgo": 9,
+          "tags": [
+            "newly-registered"
+          ]
+        },
+        {
+          "domain": "northwind-labs.example",
+          "reputation": "benign",
+          "registeredDaysAgo": 3120,
+          "tags": [
+            "corporate"
+          ]
+        },
+        {
+          "domain": "papertrail-supplies.example",
+          "reputation": "benign",
+          "registeredDaysAgo": 2460,
+          "tags": [
+            "supplier"
+          ]
+        }
+      ],
+      "hr": [
+        {
+          "userId": "amit.peled"
+        },
+        {
+          "userId": "dana.levy"
+        },
+        {
+          "userId": "hila.barak"
+        },
+        {
+          "userId": "itay.marom"
+        },
+        {
+          "userId": "noa.cohen"
+        },
+        {
+          "userId": "uri.katzir"
+        }
+      ],
+      "priorIncidents": [
+        {
+          "entity": "amit.peled",
+          "count90d": 0
+        },
+        {
+          "entity": "dana.levy",
+          "count90d": 0
+        },
+        {
+          "entity": "hila.barak",
+          "count90d": 0
+        },
+        {
+          "entity": "itay.marom",
+          "count90d": 0
+        },
+        {
+          "entity": "noa.cohen",
+          "count90d": 0
+        },
+        {
+          "entity": "uri.katzir",
+          "count90d": 0
+        },
+        {
+          "entity": "FS-01",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0101",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0118",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0119",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0121",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0151",
+          "count90d": 0
+        },
+        {
+          "entity": "192.0.2.10",
+          "count90d": 0
+        },
+        {
+          "entity": "198.51.100.61",
+          "count90d": 0
+        },
+        {
+          "entity": "203.0.113.45",
+          "count90d": 0
+        }
+      ]
+    },
+    "warnings": [],
+    "aiGenerated": false
+  },
+  "triage": {
+    "agent": "triage",
+    "status": "partial",
+    "durationMs": 0,
+    "data": {
+      "category": "account_compromise",
+      "ruleSeverity": "high",
+      "severity": "high",
+      "severityReason": "",
+      "summary": ""
+    },
+    "warnings": [
+      "Pending: not written by the AI step yet"
+    ],
+    "aiGenerated": false
+  }
+}

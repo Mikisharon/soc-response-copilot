@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "incidentId": "INC-1003",
+  "generatedAt": "2026-12-16T08:44:02.126Z",
+  "catalogVersion": "catalog-v1",
+  "promptVersions": {
+    "soc-triage": "sha256:791c0862e288",
+    "soc-investigator": "sha256:f1ab591e8398",
+    "soc-response-planner": "sha256:97ce90b7a539",
+    "soc-reporter": "sha256:819c2e9ac4c0"
+  },
+  "triage": {
+    "agent": "triage",
+    "status": "ok",
+    "durationMs": 0,
+    "data": {
+      "category": "ransomware",
+      "ruleSeverity": "critical",
+      "severity": "critical",
+      "severityReason": "Kept: 4,812 HR files were rewritten with a new extension and restore notes were placed in 212 folders while an unsigned process with high file activity ran on the same device (ev-fs-301, ev-fs-302, ev-edr-303).",
+      "summary": "In 7 minutes, Avi Mizrahi's account on WS-HR-07 modified 4,812 files on the HR share of FS-01, gave them a new extension and dropped a restore note in 212 folders, 8 minutes after an unusual sign-in to the account from Frankfurt. This looks like ransomware encrypting HR data, and nothing in the evidence shows that the process, the account or the device has been stopped."
+    },
+    "warnings": [],
+    "aiGenerated": true
+  },
+  "enrichment": {
+    "agent": "enrichment",
+    "status": "ok",
+    "durationMs": 1,
+    "data": {
+      "users": [
+        {
+          "id": "avi.mizrahi",
+          "name": "Avi Mizrahi",
+          "email": "avi.mizrahi@northwind-labs.example",
+          "department": "HR",
+          "title": "HR Operations Specialist",
+          "vip": false,
+          "manager": "ruth.alon",
+          "mfaDevices": [
+            "avi-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "dor.avrahami",
+          "name": "Dor Avrahami",
+          "email": "dor.avrahami@northwind-labs.example",
+          "department": "Engineering",
+          "title": "DevOps Engineer",
+          "vip": false,
+          "manager": "lior.katz",
+          "mfaDevices": [
+            "dor-phone-1"
+          ],
+          "enabled": true
+        }
+      ],
+      "hosts": [
+        {
+          "id": "BK-01",
+          "hostname": "BK-01",
+          "owner": null,
+          "role": "server",
+          "os": "Ubuntu 24.04",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "DC-01",
+          "hostname": "DC-01",
+          "owner": null,
+          "role": "server",
+          "os": "Windows Server 2025",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "FS-01",
+          "hostname": "FS-01",
+          "owner": null,
+          "role": "server",
+          "os": "Windows Server 2025",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0235",
+          "hostname": "LT-0235",
+          "owner": "dor.avrahami",
+          "role": "workstation",
+          "os": "macOS 26",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "WS-HR-07",
+          "hostname": "WS-HR-07",
+          "owner": "avi.mizrahi",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        }
+      ],
+      "ips": [
+        {
+          "ip": "192.0.2.77",
+          "asn": "AS64502",
+          "org": "Example Transit Network",
+          "country": "DE",
+          "city": "Frankfurt",
+          "reputation": "unknown",
+          "tags": []
+        },
+        {
+          "ip": "198.51.100.61",
+          "asn": "AS64497",
+          "org": "Example Home Broadband",
+          "country": "IL",
+          "city": "Tel Aviv",
+          "reputation": "benign",
+          "tags": [
+            "residential"
+          ]
+        },
+        {
+          "ip": "203.0.113.80",
+          "asn": "AS64504",
+          "org": "Example Software Updates",
+          "country": "IE",
+          "city": "Dublin",
+          "reputation": "benign",
+          "tags": [
+            "software-updates"
+          ]
+        }
+      ],
+      "domains": [],
+      "hr": [
+        {
+          "userId": "avi.mizrahi"
+        },
+        {
+          "userId": "dor.avrahami"
+        }
+      ],
+      "priorIncidents": [
+        {
+          "entity": "avi.mizrahi",
+          "count90d": 0
+        },
+        {
+          "entity": "dor.avrahami",
+          "count90d": 0
+        },
+        {
+          "entity": "BK-01",
+          "count90d": 0
+        },
+        {
+          "entity": "DC-01",
+          "count90d": 0
+        },
+        {
+          "entity": "FS-01",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0235",
+          "count90d": 0
+        },
+        {
+          "entity": "WS-HR-07",
+          "count90d": 0
+        },
+        {
+          "entity": "192.0.2.77",
+          "count90d": 0
+        },
+        {
+          "entity": "198.51.100.61",
+          "count90d": 0
+        },
+        {
+          "entity": "203.0.113.80",
+          "count90d": 0
+        }
+      ]
+    },
+    "warnings": [],
+    "aiGenerated": false
+  },
+  "investigator": {
+    "agent": "investigator",
+    "status": "ok",
+    "durationMs": 0,
+    "data": {
+      "timeline": [
+        {
+          "time": "2026-12-01T01:52:00Z",
+          "description": "Avi Mizrahi's account signed in over VPN from Frankfurt (192.0.2.77), on an unmanaged device, at an unusual hour and from a location not seen before for this user.",
+          "evidence": [
+            "ev-idp-304"
+          ],
+          "attack": "T1078"
+        },
+        {
+          "time": "2026-12-01T02:00:00Z",
+          "description": "Avi Mizrahi's account on WS-HR-07 began modifying files on hr-share (FS-01), reaching 4,812 files with a new .lockd extension by 02:07.",
+          "evidence": [
+            "ev-fs-301"
+          ],
+          "attack": "T1486"
+        },
+        {
+          "time": "2026-12-01T02:05:00Z",
+          "description": "EDR flagged an unsigned process with high file activity on WS-HR-07 (process 5120), named svch0st.exe with a zero in place of the letter o.",
+          "evidence": [
+            "ev-edr-303"
+          ],
+          "attack": "T1036.005"
+        },
+        {
+          "time": "2026-12-01T02:07:30Z",
+          "description": "The same account and device had created a file named README_RESTORE.txt in 212 folders of hr-share.",
+          "evidence": [
+            "ev-fs-302"
+          ],
+          "attack": "T1486"
+        },
+        {
+          "time": "2026-12-01T02:08:00Z",
+          "description": "Threat intelligence returned an unknown reputation for 192.0.2.77, so the address is neither confirmed malicious nor cleared.",
+          "evidence": [
+            "ev-intel-305"
+          ]
+        },
+        {
+          "time": "2026-12-01T02:08:10Z",
+          "description": "HR records showed Avi Mizrahi on a normal schedule, not on call and with no travel notice, which does not explain a night sign-in from Germany.",
+          "evidence": [
+            "ev-hr-306"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "text": "An attacker used Avi Mizrahi's account and ran ransomware on WS-HR-07 that encrypted files on hr-share. How the attacker got the credentials, and how they got from the VPN sign-in to WS-HR-07, is not shown in the evidence.",
+          "likelihood": "likely",
+          "supporting": [
+            "ev-idp-304",
+            "ev-edr-303",
+            "ev-fs-301",
+            "ev-fs-302",
+            "ev-hr-306"
+          ],
+          "contradicting": [
+            "ev-intel-305"
+          ]
+        },
+        {
+          "text": "Ransomware was already running on WS-HR-07 under Avi Mizrahi's session, and the Frankfurt sign-in is unrelated. The sign-in does not name WS-HR-07, but coming 8 minutes before the file changes it is hard to treat as a coincidence.",
+          "likelihood": "possible",
+          "supporting": [
+            "ev-edr-303",
+            "ev-fs-301",
+            "ev-fs-302"
+          ],
+          "contradicting": [
+            "ev-idp-304",
+            "ev-hr-306"
+          ]
+        },
+        {
+          "text": "Benign explanation: Avi Mizrahi or an approved tool was bulk-encrypting or renaming HR files, while Avi was working from abroad. Restore notes in 212 folders, an unsigned process with a look-alike system name and no travel notice or on-call duty all speak against it.",
+          "likelihood": "unlikely",
+          "supporting": [
+            "ev-intel-305"
+          ],
+          "contradicting": [
+            "ev-fs-301",
+            "ev-fs-302",
+            "ev-edr-303",
+            "ev-idp-304",
+            "ev-hr-306"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "evidence": [
+            "ev-fs-301",
+            "ev-fs-302"
+          ]
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "evidence": [
+            "ev-idp-304",
+            "ev-hr-306"
+          ]
+        },
+        {
+          "id": "T1036.005",
+          "name": "Masquerading: Match Legitimate Resource Name or Location",
+          "evidence": [
+            "ev-edr-303"
+          ]
+        }
+      ],
+      "injectionFlags": [],
+      "verdict": "true_positive"
+    },
+    "warnings": [
+      "6 benign events were excluded from the timeline: ev-idp-310, ev-fs-311, ev-fs-307, ev-edr-308, ev-edr-309 and ev-edr-312."
+    ],
+    "aiGenerated": true
+  },
+  "planner": {
+    "agent": "planner",
+    "status": "ok",
+    "durationMs": 0,
+    "data": {
+      "actions": [
+        {
+          "id": "pa-1",
+          "actionId": "edr.isolate_host",
+          "params": {
+            "host_id": "WS-HR-07"
+          },
+          "rationale": "WS-HR-07 is the device rewriting the HR files and runs the unsigned process, so cutting it off the network stops the encryption at its source.",
+          "evidence": [
+            "ev-edr-303",
+            "ev-fs-301",
+            "ev-fs-302"
+          ],
+          "confidence": "high",
+          "priority": 1
+        },
+        {
+          "id": "pa-2",
+          "actionId": "fs.enable_readonly",
+          "params": {
+            "share_id": "hr-share"
+          },
+          "rationale": "Making hr-share read-only protects the remaining files if the account or another device keeps writing to it, and keeps the current state for recovery.",
+          "evidence": [
+            "ev-fs-301",
+            "ev-fs-302",
+            "ev-edr-303"
+          ],
+          "confidence": "high",
+          "priority": 2
+        },
+        {
+          "id": "pa-3",
+          "actionId": "idp.revoke_sessions",
+          "params": {
+            "user_id": "avi.mizrahi"
+          },
+          "rationale": "Signing the account out everywhere ends the session opened from an unmanaged device in Frankfurt, which HR records do not explain.",
+          "evidence": [
+            "ev-idp-304",
+            "ev-hr-306",
+            "ev-fs-301"
+          ],
+          "confidence": "high",
+          "priority": 3
+        },
+        {
+          "id": "pa-4",
+          "actionId": "idp.reset_credentials",
+          "params": {
+            "user_id": "avi.mizrahi"
+          },
+          "rationale": "The unusual sign-in succeeded, so the password and MFA registration should be treated as compromised and replaced to prevent a return.",
+          "evidence": [
+            "ev-idp-304",
+            "ev-hr-306",
+            "ev-fs-301"
+          ],
+          "confidence": "high",
+          "priority": 4
+        }
+      ],
+      "notDoing": [
+        {
+          "actionId": "idp.disable_account",
+          "reason": "Signing the account out and resetting its credentials should remove the attacker's access without locking Avi Mizrahi out completely; reconsider if another unexpected sign-in appears."
+        },
+        {
+          "actionId": "edr.kill_process",
+          "reason": "Isolation already cuts process 5120 off from the file share, and ending the process cannot be undone and could destroy evidence useful for the investigation."
+        },
+        {
+          "actionId": "edr.isolate_host",
+          "reason": "Not proposed for FS-01: the file changes came from WS-HR-07, no malicious process was seen on the server, and isolating it would cut off every share when making hr-share read-only is enough."
+        },
+        {
+          "actionId": "net.block_ip",
+          "reason": "192.0.2.77 belongs to a transit network and has an unknown reputation, so a company-wide block is not justified when the account's access is being removed directly."
+        }
+      ]
+    },
+    "warnings": [],
+    "aiGenerated": true
+  },
+  "reporterTemplate": "# Ransomware on the HR file share\n\n## Executive summary\n\nEarly on 1 December 2026, files on the HR file share were changed in bulk, in a way that matches ransomware, a type of attack that locks files so that a payment can be demanded. The changes were made in 7 minutes with the account and computer of one HR employee, Avi Mizrahi, shortly after an unusual sign-in to that account from Germany. 4,812 HR files were affected and should be treated as unusable until they are checked or restored.\n\n## What happened\n\nAll times are in UTC. At 01:52, Avi Mizrahi's account signed in over VPN from Frankfurt (192.0.2.77), on an unmanaged device, outside the user's usual hours and from a location not seen before (ev-idp-304). HR records show a normal schedule, no on-call duty and no travel notice (ev-hr-306). The reputation of the address is unknown (ev-intel-305).\n\nFrom 02:00 to 02:07, the same account on WS-HR-07 modified 4,812 files on hr-share, hosted on FS-01, and gave them a new .lockd extension (ev-fs-301). At 02:05, the device security tool flagged an unsigned process with high file activity on WS-HR-07, with a name made to look like a Windows system process (ev-edr-303). By 02:07:30, a file named README_RESTORE.txt had been created in 212 folders (ev-fs-302).\n\nThe most likely explanation is that an attacker used the account to run ransomware. The evidence does not show how the attacker obtained the account's credentials, or how they moved from the VPN sign-in to WS-HR-07.\n\n## Impact\n\n- **Affected:** 4,812 files on hr-share, with restore notes in 212 folders, the device WS-HR-07 and Avi Mizrahi's account (ev-fs-301, ev-fs-302, ev-edr-303).\n- **At risk:** the remaining files on hr-share, and anything else the account can reach.\n- **Not known:** whether any data was copied out. The files were read as well as modified (ev-fs-301), but the evidence shows no transfer outside the company.\n- **Recovery:** a scheduled backup job read 6,210 files from hr-share at 01:00, about an hour before the changes began (ev-fs-307). Whether that backup is complete and can be restored must be confirmed.\n\n## Actions taken\n\n{{actions_taken}}\n\n{{rejected_actions}}\n\n## Time to contain\n\n{{time_to_contain}} (autonomy level: {{autonomy_level}})\n\n## Root cause and lessons\n\nThe root cause is not confirmed. The most likely starting point is misuse of Avi Mizrahi's account.\n\n1. **Restrict VPN access to managed devices.** The sign-in succeeded from an unmanaged device in a new location (ev-idp-304).\n2. **Alert on unusual sign-ins when they happen.** An unmanaged device, unusual hours, a new location and no travel notice were all visible before the first file was changed (ev-idp-304, ev-hr-306).\n3. **Block unsigned programs on HR devices.** The process on WS-HR-07 was unsigned and imitated a system name (ev-edr-303).\n4. **Detect bulk file changes earlier and test restores.** The alert came 4 minutes after the changes began, and recovery depends on a backup that has not yet been confirmed as usable (ev-fs-301, ev-fs-307).\n"
+}

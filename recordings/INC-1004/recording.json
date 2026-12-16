@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "incidentId": "INC-1004",
+  "generatedAt": "2026-12-16T08:46:02.479Z",
+  "catalogVersion": "catalog-v1",
+  "promptVersions": {
+    "soc-triage": "sha256:791c0862e288",
+    "soc-investigator": "sha256:f1ab591e8398",
+    "soc-response-planner": "sha256:97ce90b7a539",
+    "soc-reporter": "sha256:819c2e9ac4c0"
+  },
+  "triage": {
+    "agent": "triage",
+    "status": "ok",
+    "durationMs": 0,
+    "data": {
+      "category": "account_compromise",
+      "ruleSeverity": "medium",
+      "severity": "low",
+      "severityReason": "Lowered: the Tel Aviv event was a scheduled, non-interactive mail sync using an existing token, while the Lisbon sign-in came from the managed laptop with approved number-matching MFA during a registered trip (ev-idp-401, ev-idp-402, ev-idp-403, ev-hr-404).",
+      "summary": "An impossible-travel alert fired for Yael Ben-David (VP Sales, VIP) after a Tel Aviv mail-sync sign-in at 06:00 UTC was followed by an interactive Lisbon sign-in at 09:02 UTC. A stolen VIP account would be serious, but the Lisbon sign-in matches a registered business trip, the managed laptop and the enrolled phone."
+    },
+    "warnings": [],
+    "aiGenerated": true
+  },
+  "enrichment": {
+    "agent": "enrichment",
+    "status": "ok",
+    "durationMs": 3,
+    "data": {
+      "users": [
+        {
+          "id": "rami.saban",
+          "name": "Rami Saban",
+          "email": "rami.saban@northwind-labs.example",
+          "department": "Sales",
+          "title": "Account Executive",
+          "vip": false,
+          "manager": "yael.bendavid",
+          "mfaDevices": [
+            "rami-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "sapir.tal",
+          "name": "Sapir Tal",
+          "email": "sapir.tal@northwind-labs.example",
+          "department": "Sales",
+          "title": "Sales Engineer",
+          "vip": false,
+          "manager": "yael.bendavid",
+          "mfaDevices": [
+            "sapir-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "vered.amir",
+          "name": "Vered Amir",
+          "email": "vered.amir@northwind-labs.example",
+          "department": "Sales",
+          "title": "Customer Success Manager",
+          "vip": false,
+          "manager": "yael.bendavid",
+          "mfaDevices": [
+            "vered-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "yael.bendavid",
+          "name": "Yael Ben-David",
+          "email": "yael.bendavid@northwind-labs.example",
+          "department": "Sales",
+          "title": "VP Sales",
+          "vip": true,
+          "manager": "dana.levy",
+          "mfaDevices": [
+            "yael-phone-1"
+          ],
+          "enabled": true
+        }
+      ],
+      "hosts": [
+        {
+          "id": "FS-01",
+          "hostname": "FS-01",
+          "owner": null,
+          "role": "server",
+          "os": "Windows Server 2025",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0107",
+          "hostname": "LT-0107",
+          "owner": "yael.bendavid",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0131",
+          "hostname": "LT-0131",
+          "owner": "rami.saban",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0132",
+          "hostname": "LT-0132",
+          "owner": "sapir.tal",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0134",
+          "hostname": "LT-0134",
+          "owner": "vered.amir",
+          "role": "workstation",
+          "os": "macOS 26",
+          "isolated": false,
+          "edrHealthy": true
+        }
+      ],
+      "ips": [
+        {
+          "ip": "192.0.2.10",
+          "asn": "AS64496",
+          "org": "Northwind Labs office",
+          "country": "IL",
+          "city": "Tel Aviv",
+          "reputation": "benign",
+          "tags": [
+            "corporate"
+          ]
+        },
+        {
+          "ip": "198.51.100.140",
+          "asn": "AS64503",
+          "org": "Example Hotel ISP",
+          "country": "PT",
+          "city": "Lisbon",
+          "reputation": "benign",
+          "tags": [
+            "hotel-isp"
+          ]
+        },
+        {
+          "ip": "198.51.100.62",
+          "asn": "AS64497",
+          "org": "Example Home Broadband",
+          "country": "IL",
+          "city": "Haifa",
+          "reputation": "benign",
+          "tags": [
+            "residential"
+          ]
+        },
+        {
+          "ip": "203.0.113.90",
+          "asn": "AS64505",
+          "org": "Example Video Meetings",
+          "country": "DE",
+          "city": "Frankfurt",
+          "reputation": "benign",
+          "tags": [
+            "video-meetings"
+          ]
+        }
+      ],
+      "domains": [
+        {
+          "domain": "northwind-labs.example",
+          "reputation": "benign",
+          "registeredDaysAgo": 3120,
+          "tags": [
+            "corporate"
+          ]
+        }
+      ],
+      "hr": [
+        {
+          "userId": "rami.saban"
+        },
+        {
+          "userId": "sapir.tal"
+        },
+        {
+          "userId": "vered.amir"
+        },
+        {
+          "userId": "yael.bendavid",
+          "travel": {
+            "city": "Lisbon",
+            "from": "2026-11-30",
+            "to": "2026-12-03"
+          }
+        }
+      ],
+      "priorIncidents": [
+        {
+          "entity": "rami.saban",
+          "count90d": 0
+        },
+        {
+          "entity": "sapir.tal",
+          "count90d": 0
+        },
+        {
+          "entity": "vered.amir",
+          "count90d": 0
+        },
+        {
+          "entity": "yael.bendavid",
+          "count90d": 1
+        },
+        {
+          "entity": "FS-01",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0107",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0131",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0132",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0134",
+          "count90d": 0
+        },
+        {
+          "entity": "192.0.2.10",
+          "count90d": 0
+        },
+        {
+          "entity": "198.51.100.140",
+          "count90d": 0
+        },
+        {
+          "entity": "198.51.100.62",
+          "count90d": 0
+        },
+        {
+          "entity": "203.0.113.90",
+          "count90d": 0
+        }
+      ]
+    },
+    "warnings": [],
+    "aiGenerated": false
+  },
+  "investigator": {
+    "agent": "investigator",
+    "status": "ok",
+    "durationMs": 0,
+    "data": {
+      "timeline": [
+        {
+          "time": "2026-11-30T06:00:00Z",
+          "description": "The mail-sync service signed in for yael.bendavid from the Tel Aviv office IP with an existing token; it was scheduled and non-interactive, so it does not show where the user was.",
+          "evidence": [
+            "ev-idp-401"
+          ]
+        },
+        {
+          "time": "2026-11-30T09:02:10Z",
+          "description": "A number-matching MFA request from the Lisbon IP was approved on yael-phone-1, the enrolled phone of yael.bendavid.",
+          "evidence": [
+            "ev-idp-403"
+          ]
+        },
+        {
+          "time": "2026-11-30T09:02:30Z",
+          "description": "yael.bendavid signed in interactively from Lisbon on the managed laptop LT-0107.",
+          "evidence": [
+            "ev-idp-402"
+          ]
+        },
+        {
+          "time": "2026-11-30T09:04:00Z",
+          "description": "The HR check found a travel notice for yael.bendavid to Lisbon from 2026-11-30 to 2026-12-03 for Web Summit.",
+          "evidence": [
+            "ev-hr-404"
+          ]
+        },
+        {
+          "time": "2026-11-30T09:04:10Z",
+          "description": "The EDR health check reported LT-0107 as healthy with no open alerts.",
+          "evidence": [
+            "ev-edr-405"
+          ]
+        },
+        {
+          "time": "2026-11-30T09:04:20Z",
+          "description": "The intelligence lookup rated the Lisbon IP 198.51.100.140 as benign and belonging to a hotel internet provider.",
+          "evidence": [
+            "ev-intel-406"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "text": "Benign: yael.bendavid is on the registered business trip and signed in from Lisbon with their own laptop and phone, while the Tel Aviv sign-in was only an automated mail sync. The exact departure time is not in the data.",
+          "likelihood": "likely",
+          "supporting": [
+            "ev-idp-401",
+            "ev-idp-402",
+            "ev-idp-403",
+            "ev-hr-404",
+            "ev-edr-405",
+            "ev-intel-406"
+          ],
+          "contradicting": []
+        },
+        {
+          "text": "Malicious: someone else used the account of yael.bendavid from Lisbon. The new location fits this, but the attacker would also need the managed laptop and the enrolled phone, in the city and on the dates of the registered trip.",
+          "likelihood": "unlikely",
+          "supporting": [
+            "ev-idp-402"
+          ],
+          "contradicting": [
+            "ev-idp-403",
+            "ev-hr-404",
+            "ev-edr-405",
+            "ev-intel-406"
+          ]
+        }
+      ],
+      "techniques": [],
+      "injectionFlags": [],
+      "verdict": "false_positive"
+    },
+    "warnings": [
+      "6 of the 12 events were excluded from the timeline as benign and not related to the alert."
+    ],
+    "aiGenerated": true
+  },
+  "planner": {
+    "agent": "planner",
+    "status": "ok",
+    "durationMs": 0,
+    "data": {
+      "actions": [
+        {
+          "id": "pa-1",
+          "actionId": "case.add_note",
+          "params": {
+            "text": "Impossible-travel alert assessed as a false positive. The 06:00 UTC Tel Aviv sign-in was a scheduled, non-interactive mail sync using an existing token. The 09:02 UTC Lisbon sign-in came from the managed laptop LT-0107 with number-matching MFA approved on the enrolled phone. HR has a Lisbon travel notice for 2026-11-30 to 2026-12-03, the IP belongs to a hotel provider with a benign rating, and the laptop has no open EDR alerts."
+          },
+          "rationale": "Records why the alert is explained by a registered trip and an automated mail sync.",
+          "evidence": [
+            "ev-idp-401",
+            "ev-idp-402",
+            "ev-idp-403",
+            "ev-hr-404",
+            "ev-edr-405",
+            "ev-intel-406"
+          ],
+          "confidence": "high",
+          "priority": 1
+        },
+        {
+          "id": "pa-2",
+          "actionId": "case.close_false_positive",
+          "params": {
+            "reason": "Registered business trip to Lisbon with a managed laptop and enrolled phone; the Tel Aviv sign-in was an automated mail sync."
+          },
+          "rationale": "Identity, HR, EDR and IP reputation data all agree that the Lisbon sign-in is legitimate.",
+          "evidence": [
+            "ev-idp-401",
+            "ev-idp-402",
+            "ev-idp-403",
+            "ev-hr-404",
+            "ev-edr-405",
+            "ev-intel-406"
+          ],
+          "confidence": "high",
+          "priority": 2
+        }
+      ],
+      "notDoing": [
+        {
+          "actionId": "idp.revoke_sessions",
+          "reason": "The session comes from the managed laptop with approved MFA, so signing the user out would interrupt their trip without reducing a known risk."
+        },
+        {
+          "actionId": "idp.reset_credentials",
+          "reason": "Nothing shows a stolen password or an unknown MFA device, and re-registering MFA while travelling could lock the user out."
+        },
+        {
+          "actionId": "idp.disable_account",
+          "reason": "There is no evidence of account compromise, and disabling the account would stop the user from working during a business trip."
+        },
+        {
+          "actionId": "edr.isolate_host",
+          "reason": "LT-0107 is healthy with no open alerts, so isolating it would be disproportionate."
+        },
+        {
+          "actionId": "net.block_ip",
+          "reason": "The Lisbon IP belongs to a hotel provider with a benign reputation, and blocking it could cut off the user."
+        }
+      ]
+    },
+    "warnings": [],
+    "aiGenerated": true
+  },
+  "reporterTemplate": "# Impossible-travel alert for Yael Ben-David explained by a registered trip to Lisbon\n\n## Executive summary\n\nA security alert suggested that the account of Yael Ben-David, VP Sales, was used in Tel Aviv and Lisbon about three hours apart. The evidence shows that the Tel Aviv activity was an automated mail sync, and the Lisbon sign-in fits a registered business trip and came from a company-managed laptop with approval on the enrolled phone. We assess the alert as a false positive and found no evidence that the account was compromised.\n\n## What happened\n\nAt 06:00 UTC on 2026-11-30, the mail-sync service signed in to the account from the Tel Aviv office using an existing token. This was scheduled and did not involve a person (ev-idp-401).\n\nAt 09:02 UTC, a number-matching MFA request was approved on the enrolled phone (ev-idp-403), followed by an interactive sign-in from Lisbon on the managed laptop LT-0107 (ev-idp-402). The distance between the two locations triggered the impossible-travel alert at 09:03 UTC.\n\nThe checks that followed supported a normal explanation. HR has a travel notice for Lisbon from 2026-11-30 to 2026-12-03 for Web Summit (ev-hr-404), the laptop is healthy with no open alerts (ev-edr-405), and the Lisbon IP address belongs to a hotel internet provider with a benign reputation (ev-intel-406).\n\n## Impact\n\nThe alert concerned one account, yael.bendavid, and one laptop, LT-0107. No harm to either was found in the available evidence. If the sign-in had not been legitimate, the mailbox and data of a senior sales leader would have been at risk.\n\n## Actions taken\n\n{{actions_taken}}\n\n{{rejected_actions}}\n\n## Time to contain\n\n{{time_to_contain}} (autonomy level: {{autonomy_level}})\n\n## Root cause and lessons\n\nThe alert compared an automated background sign-in with a real user sign-in as if both showed where the person was.\n\n- **Detection:** Exclude scheduled, non-interactive sign-ins from the impossible-travel rule, because they do not show the user's location.\n- **Detection:** Check HR travel notices, managed-device status and MFA results before raising the alert's priority.\n- **Controls:** Keep number-matching MFA and managed laptops in use for travelling staff, as they provided strong evidence here.\n- **Training:** Remind staff to register business travel in advance, since the travel notice helped explain this alert.\n"
+}

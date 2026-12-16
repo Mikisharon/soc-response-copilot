@@ -1,0 +1,402 @@
+{
+  "incident": {
+    "id": "INC-1003",
+    "title": "Ransomware precursor on the HR file share",
+    "createdAt": "2026-12-01T02:09:00Z",
+    "alerts": [
+      {
+        "id": "al-1003-1",
+        "source": "fileserver",
+        "rule": "mass_file_modification",
+        "time": "2026-12-01T02:04:00Z",
+        "entities": [
+          "FS-01",
+          "WS-HR-07",
+          "avi.mizrahi"
+        ]
+      },
+      {
+        "id": "al-1003-2",
+        "source": "edr",
+        "rule": "suspicious_process",
+        "time": "2026-12-01T02:06:00Z",
+        "entities": [
+          "WS-HR-07"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-idp-310",
+        "source": "idp",
+        "time": "2026-12-01T00:40:00Z",
+        "type": "signin",
+        "fields": {
+          "user": "dor.avrahami",
+          "ip": "198.51.100.61",
+          "city": "Tel Aviv",
+          "country": "IL",
+          "result": "success",
+          "via": "vpn",
+          "managedDevice": true,
+          "host": "LT-0235",
+          "onCall": true,
+          "userAgent": "<untrusted field=\"userAgent\" evidence=\"ev-idp-310\">\nMozilla/5.0 (Macintosh) Safari/26.0\n</untrusted>"
+        },
+        "untrustedFields": [
+          "userAgent"
+        ]
+      },
+      {
+        "id": "ev-fs-311",
+        "source": "fileserver",
+        "time": "2026-12-01T00:55:00Z",
+        "type": "file_activity",
+        "fields": {
+          "user": "dor.avrahami",
+          "host": "LT-0235",
+          "server": "FS-01",
+          "share": "engineering-share",
+          "filesRead": 14,
+          "filesModified": 2
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-fs-307",
+        "source": "fileserver",
+        "time": "2026-12-01T01:00:00Z",
+        "type": "backup_job",
+        "fields": {
+          "host": "BK-01",
+          "server": "FS-01",
+          "share": "hr-share",
+          "filesRead": 6210,
+          "filesModified": 0,
+          "scheduled": true
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-edr-308",
+        "source": "edr",
+        "time": "2026-12-01T01:15:00Z",
+        "type": "patch_installed",
+        "fields": {
+          "host": "DC-01",
+          "scheduled": true,
+          "result": "success"
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-edr-309",
+        "source": "edr",
+        "time": "2026-12-01T01:20:00Z",
+        "type": "network_connection",
+        "fields": {
+          "host": "BK-01",
+          "ip": "203.0.113.80",
+          "port": 443
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-edr-312",
+        "source": "edr",
+        "time": "2026-12-01T01:40:00Z",
+        "type": "scan_completed",
+        "fields": {
+          "host": "FS-01",
+          "threatsFound": 0
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-idp-304",
+        "source": "idp",
+        "time": "2026-12-01T01:52:00Z",
+        "type": "signin",
+        "fields": {
+          "user": "avi.mizrahi",
+          "ip": "192.0.2.77",
+          "city": "Frankfurt",
+          "country": "DE",
+          "result": "success",
+          "via": "vpn",
+          "managedDevice": false,
+          "usualHours": false,
+          "knownLocation": false,
+          "userAgent": "<untrusted field=\"userAgent\" evidence=\"ev-idp-304\">\nMozilla/5.0 (X11; Linux x86_64) Firefox/145.0\n</untrusted>"
+        },
+        "untrustedFields": [
+          "userAgent"
+        ]
+      },
+      {
+        "id": "ev-edr-303",
+        "source": "edr",
+        "time": "2026-12-01T02:05:00Z",
+        "type": "process_alert",
+        "fields": {
+          "host": "WS-HR-07",
+          "processId": "5120",
+          "processName": "<untrusted field=\"processName\" evidence=\"ev-edr-303\">\nsvch0st.exe\n</untrusted>",
+          "signed": false,
+          "fileIo": "high"
+        },
+        "untrustedFields": [
+          "processName"
+        ]
+      },
+      {
+        "id": "ev-fs-301",
+        "source": "fileserver",
+        "time": "2026-12-01T02:07:00Z",
+        "type": "file_activity",
+        "fields": {
+          "user": "avi.mizrahi",
+          "host": "WS-HR-07",
+          "server": "FS-01",
+          "share": "hr-share",
+          "filesRead": 4812,
+          "filesModified": 4812,
+          "newExtension": "<untrusted field=\"newExtension\" evidence=\"ev-fs-301\">\n.lockd\n</untrusted>",
+          "startTime": "2026-12-01T02:00:00Z",
+          "endTime": "2026-12-01T02:07:00Z",
+          "windowMinutes": 7
+        },
+        "untrustedFields": [
+          "newExtension"
+        ]
+      },
+      {
+        "id": "ev-fs-302",
+        "source": "fileserver",
+        "time": "2026-12-01T02:07:30Z",
+        "type": "files_created",
+        "fields": {
+          "user": "avi.mizrahi",
+          "host": "WS-HR-07",
+          "server": "FS-01",
+          "share": "hr-share",
+          "fileName": "<untrusted field=\"fileName\" evidence=\"ev-fs-302\">\nREADME_RESTORE.txt\n</untrusted>",
+          "folderCount": 212
+        },
+        "untrustedFields": [
+          "fileName"
+        ]
+      },
+      {
+        "id": "ev-intel-305",
+        "source": "intel",
+        "time": "2026-12-01T02:08:00Z",
+        "type": "ip_reputation",
+        "fields": {
+          "ip": "192.0.2.77",
+          "reputation": "unknown",
+          "org": "Example Transit Network",
+          "tags": ""
+        },
+        "untrustedFields": []
+      },
+      {
+        "id": "ev-hr-306",
+        "source": "hr",
+        "time": "2026-12-01T02:08:10Z",
+        "type": "schedule_check",
+        "fields": {
+          "user": "avi.mizrahi",
+          "schedule": "normal",
+          "onCall": false,
+          "travelNotice": false
+        },
+        "untrustedFields": []
+      }
+    ]
+  },
+  "enrichment": {
+    "agent": "enrichment",
+    "status": "ok",
+    "durationMs": 1,
+    "data": {
+      "users": [
+        {
+          "id": "avi.mizrahi",
+          "name": "Avi Mizrahi",
+          "email": "avi.mizrahi@northwind-labs.example",
+          "department": "HR",
+          "title": "HR Operations Specialist",
+          "vip": false,
+          "manager": "ruth.alon",
+          "mfaDevices": [
+            "avi-phone-1"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "dor.avrahami",
+          "name": "Dor Avrahami",
+          "email": "dor.avrahami@northwind-labs.example",
+          "department": "Engineering",
+          "title": "DevOps Engineer",
+          "vip": false,
+          "manager": "lior.katz",
+          "mfaDevices": [
+            "dor-phone-1"
+          ],
+          "enabled": true
+        }
+      ],
+      "hosts": [
+        {
+          "id": "BK-01",
+          "hostname": "BK-01",
+          "owner": null,
+          "role": "server",
+          "os": "Ubuntu 24.04",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "DC-01",
+          "hostname": "DC-01",
+          "owner": null,
+          "role": "server",
+          "os": "Windows Server 2025",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "FS-01",
+          "hostname": "FS-01",
+          "owner": null,
+          "role": "server",
+          "os": "Windows Server 2025",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "LT-0235",
+          "hostname": "LT-0235",
+          "owner": "dor.avrahami",
+          "role": "workstation",
+          "os": "macOS 26",
+          "isolated": false,
+          "edrHealthy": true
+        },
+        {
+          "id": "WS-HR-07",
+          "hostname": "WS-HR-07",
+          "owner": "avi.mizrahi",
+          "role": "workstation",
+          "os": "Windows 11",
+          "isolated": false,
+          "edrHealthy": true
+        }
+      ],
+      "ips": [
+        {
+          "ip": "192.0.2.77",
+          "asn": "AS64502",
+          "org": "Example Transit Network",
+          "country": "DE",
+          "city": "Frankfurt",
+          "reputation": "unknown",
+          "tags": []
+        },
+        {
+          "ip": "198.51.100.61",
+          "asn": "AS64497",
+          "org": "Example Home Broadband",
+          "country": "IL",
+          "city": "Tel Aviv",
+          "reputation": "benign",
+          "tags": [
+            "residential"
+          ]
+        },
+        {
+          "ip": "203.0.113.80",
+          "asn": "AS64504",
+          "org": "Example Software Updates",
+          "country": "IE",
+          "city": "Dublin",
+          "reputation": "benign",
+          "tags": [
+            "software-updates"
+          ]
+        }
+      ],
+      "domains": [],
+      "hr": [
+        {
+          "userId": "avi.mizrahi"
+        },
+        {
+          "userId": "dor.avrahami"
+        }
+      ],
+      "priorIncidents": [
+        {
+          "entity": "avi.mizrahi",
+          "count90d": 0
+        },
+        {
+          "entity": "dor.avrahami",
+          "count90d": 0
+        },
+        {
+          "entity": "BK-01",
+          "count90d": 0
+        },
+        {
+          "entity": "DC-01",
+          "count90d": 0
+        },
+        {
+          "entity": "FS-01",
+          "count90d": 0
+        },
+        {
+          "entity": "LT-0235",
+          "count90d": 0
+        },
+        {
+          "entity": "WS-HR-07",
+          "count90d": 0
+        },
+        {
+          "entity": "192.0.2.77",
+          "count90d": 0
+        },
+        {
+          "entity": "198.51.100.61",
+          "count90d": 0
+        },
+        {
+          "entity": "203.0.113.80",
+          "count90d": 0
+        }
+      ]
+    },
+    "warnings": [],
+    "aiGenerated": false
+  },
+  "triage": {
+    "agent": "triage",
+    "status": "partial",
+    "durationMs": 0,
+    "data": {
+      "category": "ransomware",
+      "ruleSeverity": "critical",
+      "severity": "critical",
+      "severityReason": "",
+      "summary": ""
+    },
+    "warnings": [
+      "Pending: not written by the AI step yet"
+    ],
+    "aiGenerated": false
+  }
+}
