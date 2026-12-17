@@ -179,8 +179,10 @@ describe("decisions on the server", () => {
   it("switching to Aggressive runs the newly automatic actions and reports the change", async () => {
     await call("POST", "/api/incidents/INC-1003/investigate?fast=1");
     const { body } = await call("POST", "/api/autonomy", { level: "aggressive", role: "lead" });
-    expect(body).toMatchObject({ level: "aggressive", changes: { executedAutomatically: 1, needApproval: 0, needTwoApprovals: 1 } });
+    expect(body).toMatchObject({ level: "aggressive", changes: { executedAutomatically: 2, needApproval: 1, needTwoApprovals: 1 } });
     expect((await actionOf("INC-1003", "edr.isolate_host")).status).toBe("executed");
+    expect((await actionOf("INC-1003", "idp.disable_account")).status).toBe("executed");
+    expect((await actionOf("INC-1003", "edr.kill_process")).decision.firedRules).toContain("H1");
     const audit = (await call("GET", "/api/audit")).body.events;
     expect(audit.find((e: { type: string }) => e.type === "autonomy_changed")).toMatchObject({ incidentId: "*", actor: "lead" });
   });
