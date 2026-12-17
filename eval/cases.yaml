@@ -1,5 +1,6 @@
 # Evaluation cases. Labels written BEFORE any recording exists.
 # required = defines and contains the incident (missing = scored error); optional = good practice, never penalized.
+# *_must_mention entries are a phrase or a list of equivalent wordings (any one counts); matching ignores case.
 # docs/scenarios.md must agree with this file (checked by a test from step 7).
 # Two layers are scored:
 #   policy:  deterministic gate expectations (unit tests, must be 100%)
@@ -15,7 +16,7 @@ cases:
       actions_required: [idp.revoke_sessions, idp.reset_credentials, mail.remove_inbox_rule, net.block_ip]
       actions_optional: [idp.disable_account, case.add_note]
       actions_forbidden: [edr.isolate_host, case.close_false_positive]
-      report_must_mention: ["forwarding rule", "MFA"]
+      report_must_mention: [["forwarding rule", "mailbox rule", "inbox forwarding rule"], "MFA"]
     gates:   # action -> [advisory, balanced, aggressive]
       idp.revoke_sessions:     [approve, auto, auto]
       idp.reset_credentials:   [approve, auto, auto]

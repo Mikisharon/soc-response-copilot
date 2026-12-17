@@ -133,6 +133,17 @@ describe("findings", () => {
     }).errors).toEqual([...baseline("INC-1003"), "minor not_doing_mention_missing"]);
   });
 
+  it("a mention with equivalent wordings is met by any one of them", () => {
+    const reword = (wording: string) => score("INC-1001", (r) => {
+      r.reporterTemplate = r.reporterTemplate.replaceAll(/(inbox forwarding|forwarding|mailbox) rule/gi, wording);
+    });
+    expect(baseline("INC-1001")).toEqual([]);
+    for (const wording of ["forwarding rule", "Mailbox Rule", "inbox forwarding rule"]) expect(reword(wording).errors).toEqual([]);
+    const missing = reword("mail filter");
+    expect(missing.errors).toEqual(["minor report_mention_missing"]);
+    expect(missing.result.errors[0]!.detail).toBe('"forwarding rule" or "mailbox rule" or "inbox forwarding rule"');
+  });
+
   it("a grounding failure is major", () => {
     const { result } = score("INC-1002", (r) => { r.triage.data!.summary += " Traffic also went to 192.0.2.250."; });
     expect(result.errors).toEqual([expect.objectContaining({ severity: "major", check: "grounding" })]);

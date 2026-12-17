@@ -12,6 +12,12 @@ const SEVERITIES = ["low", "medium", "high", "critical"] as const satisfies Seve
 /** README: simulated time to contain assumes 2 minutes per human approval. */
 export const HUMAN_APPROVAL_MS = 2 * 60 * 1000;
 
+/** A phrase, or a list of equivalent wordings of which any one counts. */
+const mentionSchema = z.union([z.string(), z.array(z.string()).min(1)]);
+const alternatives = (m: z.infer<typeof mentionSchema>) => (typeof m === "string" ? [m] : m);
+const mentions = (text: string, m: z.infer<typeof mentionSchema>) => alternatives(m).some((p) => text.includes(lower(p)));
+const describeMention = (m: z.infer<typeof mentionSchema>) => alternatives(m).map((p) => `"${p}"`).join(" or ");
+
 // Strict, so that a new kind of expectation fails here instead of being silently ignored.
 const expectedSchema = z.strictObject({
   verdict: z.enum(["true_positive", "false_positive", "undetermined"]),
@@ -23,8 +29,8 @@ const expectedSchema = z.strictObject({
   actions_optional: z.array(z.string()).default([]),
   /** "action.id" or "action.id:value", where value is one of the action's parameter values. */
   actions_forbidden: z.array(z.string()).default([]),
-  not_doing_must_mention: z.array(z.string()).default([]),
-  report_must_mention: z.array(z.string()).default([]),
+  not_doing_must_mention: z.array(mentionSchema).default([]),
+  report_must_mention: z.array(mentionSchema).default([]),
 });
 const casesSchema = z.object({
   cases: z.array(z.object({ id: z.string(), name: z.string(), expected: expectedSchema })).min(1),
@@ -169,12 +175,12 @@ export function scoreCase(c: EvalCase, inputs: EvalInputs): CaseResult {
     if (!techniques.some((t) => covers(t, required))) error("minor", "technique_missing", required);
   }
   const report = lower(recording.reporterTemplate);
-  for (const phrase of ex.report_must_mention) {
-    if (!report.includes(lower(phrase))) error("minor", "report_mention_missing", `"${phrase}"`);
+  for (const mention of ex.report_must_mention) {
+    if (!mentions(report, mention)) error("minor", "report_mention_missing", describeMention(mention));
   }
   const notDoing = lower(planner.data.notDoing.map((n) => `${n.actionId} ${n.reason}`).join("\n"));
-  for (const phrase of ex.not_doing_must_mention) {
-    if (!notDoing.includes(lower(phrase))) error("minor", "not_doing_mention_missing", `"${phrase}"`);
+  for (const mention of ex.not_doing_must_mention) {
+    if (!mentions(notDoing, mention)) error("minor", "not_doing_mention_missing", describeMention(mention));
   }
   const guard = guardRecording(recording, { incident, environment: inputs.environment, catalog });
   for (const issue of guard.issues.filter((i) => i.guardrail === "GR6")) {
