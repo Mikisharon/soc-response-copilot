@@ -85,7 +85,18 @@ export function guard(dir: string): GuardResult & { recording: Recording } {
   return { ...result, recording };
 }
 
-/** Writes all recordings to one file for the Worker bundle. Publishes nothing unless every recording is complete and clean. */
+/** Everything the Worker serves, in one JSON file that both Wrangler and Vitest can import. */
+export interface WorkerBundle {
+  recordings: Record<string, Recording>;
+  incidents: Record<string, unknown>; // only incidents with a recording
+  environment: unknown;
+  config: { actionsYaml: string; policyYaml: string };
+}
+
+/**
+ * Writes the Worker bundle: recordings plus the data and config they were checked against.
+ * Publishes nothing unless every recording is complete and clean.
+ */
 export function publishRecordings(recordingsDir: string, outFile: string): { published: string[]; missing: string[] } {
   const ids = existsSync(recordingsDir)
     ? readdirSync(recordingsDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort()
@@ -106,7 +117,13 @@ export function publishRecordings(recordingsDir: string, outFile: string): { pub
   }
   if (problems.length > 0) throw new Error(`Nothing was published:\n${problems.map((p) => `  ${p}`).join("\n")}`);
 
-  writeJson(outFile, recordings);
+  const bundle: WorkerBundle = {
+    recordings,
+    incidents: Object.fromEntries(ids.map((id) => [id, JSON.parse(readRepoFile(`data/incidents/${id}.json`))])),
+    environment: JSON.parse(readRepoFile("data/environment.json")),
+    config: { actionsYaml: readRepoFile("config/actions.yaml"), policyYaml: readRepoFile("config/policy.yaml") },
+  };
+  writeJson(outFile, bundle);
   const incidents = readdirSync(repoPath("data/incidents")).map((f) => basename(f, ".json"));
   return { published: ids, missing: incidents.filter((id) => !ids.includes(id)) };
 }

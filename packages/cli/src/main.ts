@@ -25,7 +25,7 @@ function main(): void {
     console.log(issues.length > 0 ? `${issues.length} guardrail failure(s)` : passed);
     if (issues.length > 0) process.exitCode = 1;
   } else if (command === "publish-recordings") {
-    const out = repoPath("packages/worker/src/generated/recordings.json");
+    const out = repoPath("packages/worker/src/generated/bundle.json");
     const { published, missing } = publishRecordings(repoPath("recordings"), out);
     console.log(`Published ${published.join(", ")} to ${show(out)}`);
     if (missing.length > 0) console.warn(`WARNING: no recording for ${missing.join(", ")}`);

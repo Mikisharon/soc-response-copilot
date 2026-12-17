@@ -47,9 +47,13 @@ it("guard rejects a malformed recording and a changed input.json", () => {
 it("publish writes complete recordings and names the missing incidents", () => {
   start();
   finish();
-  const out = join(dir, "out", "recordings.json");
+  const out = join(dir, "out", "bundle.json");
   expect(publishRecordings(dir, out)).toEqual({ published: ["INC-1002"], missing: ["INC-1001", "INC-1003", "INC-1004"] });
-  expect(JSON.parse(readFileSync(out, "utf8"))).toEqual({ "INC-1002": read() });
+  const bundle = JSON.parse(readFileSync(out, "utf8"));
+  expect(bundle.recordings).toEqual({ "INC-1002": read() });
+  expect(Object.keys(bundle.incidents)).toEqual(["INC-1002"]);
+  expect(bundle.config.policyYaml).toContain("version: policy-v");
+  expect(bundle.environment.users.length).toBeGreaterThan(0);
 });
 
 it("publish writes nothing if any recording is unfinished or fails a guardrail", () => {

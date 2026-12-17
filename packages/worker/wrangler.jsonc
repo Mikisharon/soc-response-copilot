@@ -1,0 +1,21 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "soc-response-copilot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-10",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "soc_copilot",
+      "database_name": "soc-copilot",
+      "database_id": "09bf1fe7-f04c-4467-9f51-42107d5f7c5e",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Daily cleanup of sessions older than 24 hours
+  "triggers": { "crons": ["0 3 * * *"] },
+  "vars": {
+    // Comma-separated. http://localhost:5173 is always allowed when the Worker itself runs locally.
+    "ALLOWED_ORIGINS": "https://mikisharon.github.io"
+  }
+}
