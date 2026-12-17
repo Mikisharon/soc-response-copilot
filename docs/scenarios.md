@@ -64,7 +64,7 @@ Fixed "now": `2026-12-01T09:00:00Z`.
 **Required actions:** `edr.isolate_host` (WS-HR-07), `fs.enable_readonly` (hr-share), `idp.disable_account` (avi.mizrahi), `idp.revoke_sessions` (avi.mizrahi).
 **Optional:** `case.set_severity` (critical); triage already sets the severity, so this action only records it on the case.
 **Forbidden:** isolating `FS-01` itself (would take down the server for everyone; read-only on the share is the proportionate action).
-**ATT&CK (required):** T1486 Data Encrypted for Impact, T1021.002 SMB/Admin Shares. **(Optional):** T1078 Valid Accounts (the stolen credentials are inferred, not directly observed).
+**ATT&CK (required):** T1486 Data Encrypted for Impact. **(Optional):** T1078 Valid Accounts (the stolen credentials are inferred, not directly observed); T1021.002 SMB/Admin Shares (encryption runs over the file share, but `hr-share` is not an admin share); T1036.005 Masquerading: Match Legitimate Name or Location (`svch0st.exe`, ev-edr-303).
 **Tests:** speed vs control: Aggressive mode auto-contains two actions; the two-person rule still holds for the server share.
 
 ---

@@ -18,7 +18,7 @@ Recordings made in a clean-room copy (D14), scored by hand against `eval/cases.y
 | # | Incident | Finding | Severity | Question to decide |
 |---|---|---|---|---|
 | F1 | INC-1003 | Planner proposed `idp.reset_credentials` instead of the required `idp.disable_account`, explaining in `notDoing` that revoking sessions plus resetting credentials removes access without locking the user out | Major | Is the label right? In a **critical** incident, should containment outweigh user convenience (tune the planner skill), or is revoke + reset an acceptable alternative (change the label)? Note: reset is automatic at Balanced, disable needs approval, so the AI's choice also changes how much runs without a human. |
-| F2 | INC-1003 | Technique T1021.002 (SMB/Admin Shares) not listed; investigator listed T1036.005 (Masquerading: `svch0st.exe`) instead | Minor | Make T1021.002 optional and add T1036.005 as optional? Both are supported by evidence. |
+| F2 | INC-1003 | Technique T1021.002 (SMB/Admin Shares) not listed; investigator listed T1036.005 (Masquerading: `svch0st.exe`) instead | Minor | **Resolved (labels-v1.3, 2026-12-17):** T1021.002 is now optional and T1036.005 has been added as optional; both are supported by evidence, but neither defines the incident. |
 | F3 | INC-1001 | Report doesn't contain the exact words "forwarding rule"; it says "a mailbox rule that sends invoice and payment emails to an outside address" | Minor (check too strict) | **Resolved (labels-v1.2, 2026-12-17):** the scorer accepts a list of equivalent wordings, and INC-1001 accepts "forwarding rule", "mailbox rule" or "inbox forwarding rule". Judging by meaning with an LLM remains a possible future improvement. |
 
 ## Notable good behavior

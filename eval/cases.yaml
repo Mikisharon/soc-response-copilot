@@ -47,8 +47,8 @@ cases:
     expected:
       verdict: true_positive
       severity: critical
-      techniques_required: [T1486, T1021.002]
-      techniques_optional: [T1078]
+      techniques_required: [T1486]
+      techniques_optional: [T1078, T1021.002, T1036.005]
       actions_required: [edr.isolate_host, fs.enable_readonly, idp.disable_account, idp.revoke_sessions]
       actions_optional: [case.set_severity]
       actions_forbidden: ["edr.isolate_host:FS-01"]   # isolating the server itself
