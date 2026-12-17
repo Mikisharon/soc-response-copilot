@@ -23,5 +23,14 @@ All data is synthetic (fictional company "Northwind Labs").
 - Agents: [Triage](docs/agents/triage.md) · [Enrichment](docs/agents/enrichment.md) · [Investigator](docs/agents/investigator.md) · [Planner](docs/agents/response-planner.md) · [Executor](docs/executor.md) · [Reporter](docs/agents/reporter.md)
 - [Evaluation](eval/README.md) · [Build plan](docs/build-plan.md)
 
+## Run it locally
+```
+npm install
+npm run db:migrate:local -w @soc/worker   # once
+cd packages/worker && npx wrangler dev     # API on http://localhost:8787
+npm run dev:web                            # web app on http://localhost:5173/soc-response-copilot/
+```
+`npm run build:web` runs `npm run eval` first and bundles its report (and the catalog and policy) into the app, so the Evaluation and How it works pages also work on GitHub Pages. The build stops if the evaluation finds a critical error. Set `VITE_API_URL` to the deployed Worker for production builds.
+
 ## Status
 Specs complete (step 2). Implementation in progress.

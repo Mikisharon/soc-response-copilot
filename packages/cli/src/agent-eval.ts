@@ -1,7 +1,7 @@
 // Evaluation layer 2 (eval/README.md): scores recorded agent outputs against the labels in eval/cases.yaml and
 // computes the product metrics. Pure: everything it needs is passed in.
 import {
-  decide, guardRecording, policyTargets, SIMULATED_AGENT_MS, type AutonomyLevel, type Catalog, type Environment,
+  decide, guardRecording, HUMAN_APPROVAL_MS, policyTargets, SIMULATED_AGENT_MS, type AutonomyLevel, type Catalog, type Environment,
   type Gate, type Incident, type loadConfig, type ProposedAction, type Recording, type Severity,
 } from "@soc/core";
 import { parse } from "yaml";
@@ -9,8 +9,7 @@ import { z } from "zod";
 
 export const LEVELS = ["advisory", "balanced", "aggressive"] as const satisfies AutonomyLevel[];
 const SEVERITIES = ["low", "medium", "high", "critical"] as const satisfies Severity[];
-/** README: simulated time to contain assumes 2 minutes per human approval. */
-export const HUMAN_APPROVAL_MS = 2 * 60 * 1000;
+export { HUMAN_APPROVAL_MS };
 
 /** A phrase, or a list of equivalent wordings of which any one counts. */
 const mentionSchema = z.union([z.string(), z.array(z.string()).min(1)]);

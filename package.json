@@ -6,7 +6,8 @@
     "node": ">=20"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "web"
   ],
   "scripts": {
     "test": "vitest run",
@@ -15,7 +16,9 @@
     "eval:policy": "npm run --silent eval:policy -w @soc/cli",
     "record": "tsx packages/cli/src/main.ts record",
     "guard": "tsx packages/cli/src/main.ts guard",
-    "publish-recordings": "tsx packages/cli/src/main.ts publish-recordings"
+    "publish-recordings": "tsx packages/cli/src/main.ts publish-recordings",
+    "dev:web": "npm run dev -w @soc/web",
+    "build:web": "npm run build -w @soc/web"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

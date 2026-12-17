@@ -1,6 +1,6 @@
 // HTTP API (PRD §8). Every route that changes state is POST. Gates are computed here, never by the client.
 import {
-  approve, createSession, SIMULATED_AGENT_MS, investigate, modify, reject, setAutonomy, undoAction, type AgentResult, type Outcome,
+  approve, closeIncident, createSession, SIMULATED_AGENT_MS, investigate, modify, reject, setAutonomy, undoAction, type AgentResult, type Outcome,
   type SessionState,
 } from "@soc/core";
 import { z } from "zod";
@@ -34,6 +34,7 @@ const decisionBody = z.discriminatedUnion("decision", [
 ]);
 const undoBody = z.strictObject({ role });
 const autonomyBody = z.strictObject({ level: z.enum(["advisory", "balanced", "aggressive"]), role });
+const closeBody = z.strictObject({ role });
 
 export async function handle(request: Request, env: Env, options: Options = {}): Promise<Response> {
   const now = options.now ?? (() => new Date().toISOString());
@@ -139,12 +140,19 @@ async function route(request: Request, env: Env, now: () => string, sleep: Optio
     });
   }
 
-  const incident = /^\/api\/incidents\/([\w-]+)(\/investigate)?$/.exec(pathname);
+  const incident = /^\/api\/incidents\/([\w-]+)(\/investigate|\/close)?$/.exec(pathname);
   if (incident) {
     const incidentId = incident[1]!;
     if (!ctx.incidents[incidentId] || !recordings[incidentId]) throw new HttpError(404, `Unknown incident ${incidentId}`);
     if (method === "GET" && !incident[2]) return json(incidentView(state, incidentId));
-    if (method === "POST" && incident[2]) {
+    if (method === "POST" && incident[2] === "/close") {
+      const body = await readBody(request, closeBody);
+      const events = await store.audit(sessionId, incidentId);
+      const template = recordings[incidentId]!.reporterTemplate;
+      const outcome = await mutate((s) => closeIncident(s, ctx, incidentId, body.role, template, events, now()));
+      return json({ incident: incidentView(outcome.state, incidentId), events: outcome.events });
+    }
+    if (method === "POST" && incident[2] === "/investigate") {
       const outcome = await mutate((s) => investigate(s, ctx, incidentId, recordings[incidentId]!.planner.data ?? { actions: [], notDoing: [] }, now()));
       return replay(outcome.state, incidentId, searchParams.get("fast") === "1" ? async () => {} : sleep);
     }

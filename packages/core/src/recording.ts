@@ -145,3 +145,6 @@ export function parseRecording(json: string): Recording {
 export const SIMULATED_AGENT_MS = {
   triage: 900, enrichment: 600, investigator: 2000, planner: 1500, policy: 500, executor: 700,
 } as const satisfies Partial<Record<AgentResult<unknown>["agent"], number>>;
+
+/** eval/README.md: the simulated time to contain assumes 2 minutes per human approval. */
+export const HUMAN_APPROVAL_MS = 2 * 60 * 1000;

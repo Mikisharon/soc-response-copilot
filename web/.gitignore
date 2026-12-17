@@ -1,0 +1,2 @@
+# Written by scripts/prepare-data.mjs before every dev and build run
+src/generated/

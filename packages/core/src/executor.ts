@@ -4,6 +4,7 @@
 import type { Catalog, CatalogAction, Policy } from "./config";
 import type { AuditEvent, Incident, PlannerOutput, PolicyDecision, ProposedAction, Severity } from "./contracts";
 import { decide, type AutonomyLevel } from "./policy";
+import { fillReportValues, fillTemplate, type ReportValues } from "./report";
 import {
   edr, fileserver, firewall, idp, mail, policyTargets, SimError, undo as undoSim, type Environment, type UndoToken,
 } from "./sim";
@@ -15,7 +16,15 @@ export interface CaseState {
   severityOverride: Severity | null;
   notes: { id: string; text: string }[];
   closedAsFalsePositive: string | null; // the reason, once closed
+  /** Set when a human closes the incident (closeIncident). After that the case is final: no decisions, no undo. */
+  closedAt: string | null;
+  /** The reporter template filled from the audit log at close time. */
+  report: { values: ReportValues; markdown: string } | null;
 }
+
+/** Closed as a false positive (an action, which can be undone) or closed by a human with a report (final). */
+export const isCaseClosed = (c: CaseState | undefined): boolean =>
+  c === undefined || c.closedAsFalsePositive != null || c.closedAt != null;
 
 type ExecutorUndo =
   | { kind: "environment"; token: UndoToken }
@@ -62,7 +71,7 @@ export interface Outcome {
 
 export function createSession(sessionId: string, environment: Environment, ctx: ExecutorContext): SessionState {
   const cases = Object.fromEntries(
-    Object.keys(ctx.incidents).map((id): [string, CaseState] => [id, { severityOverride: null, notes: [], closedAsFalsePositive: null }]),
+    Object.keys(ctx.incidents).map((id): [string, CaseState] => [id, { severityOverride: null, notes: [], closedAsFalsePositive: null, closedAt: null, report: null }]),
   );
   return {
     sessionId, level: ctx.policy.default_level, environment, cases, actions: [], investigated: [], failures: [], nextEventId: 1,
@@ -226,7 +235,7 @@ function pendingRecord(state: SessionState, actionId: string): ActionRecord | st
   const record = state.actions.find((a) => a.id === actionId);
   if (!record) return `Unknown action ${actionId}`;
   if (record.status !== "pending") return `Action ${actionId} is already ${record.status}`;
-  if (state.cases[record.incidentId]?.closedAsFalsePositive !== null) return `Incident ${record.incidentId} is closed`;
+  if (isCaseClosed(state.cases[record.incidentId])) return `Incident ${record.incidentId} is closed`;
   return record;
 }
 
@@ -303,6 +312,7 @@ export function undoAction(state: SessionState, ctx: ExecutorContext, actionId: 
   const record = state.actions.find((a) => a.id === actionId);
   if (!record) return refuse(state, `Unknown action ${actionId}`);
   if (record.status !== "executed") return refuse(state, `Action ${actionId} has not been executed`);
+  if (state.cases[record.incidentId]?.closedAt != null) return refuse(state, `Incident ${record.incidentId} is closed and its report is final`);
   const entry = catalogEntry(ctx, record.proposal.actionId)!;
   if (entry.reversibility === "irreversible" || !record.undo) {
     return refuse(state, `${entry.label} cannot be undone`);
@@ -329,10 +339,38 @@ export function setAutonomy(state: SessionState, ctx: ExecutorContext, level: Au
   const run = new Run({ ...state, level }, ctx, now);
   run.emit({ actor: role, type: "autonomy_changed", incidentId: ALL_INCIDENTS, detail: `Autonomy: ${state.level} → ${level}` });
   for (const record of state.actions) {
-    if (record.status !== "pending" || state.cases[record.incidentId]?.closedAsFalsePositive !== null) continue;
+    if (record.status !== "pending" || isCaseClosed(state.cases[record.incidentId])) continue;
     const gated = regate(run, run.state.actions.find((a) => a.id === record.id)!);
     executeIfSatisfied(run, gated, "ai");
   }
+  return run.done();
+}
+
+/**
+ * A human closes the incident (PRD §9.7). The recorded report template is filled from the incident's audit log so far
+ * (docs/agents/reporter.md) and stored with the case. After this the case is final: no more decisions or undo.
+ */
+export function closeIncident(
+  state: SessionState, ctx: ExecutorContext, incidentId: string, role: Role, template: string, priorEvents: AuditEvent[],
+  now: string,
+): Outcome {
+  const current = state.cases[incidentId];
+  if (!ctx.incidents[incidentId] || !current) return refuse(state, `Unknown incident ${incidentId}`);
+  if (!state.investigated.includes(incidentId)) return refuse(state, `Investigate ${incidentId} before closing it`);
+  if (current.closedAt != null) return refuse(state, `Incident ${incidentId} is already closed`);
+  const actions = state.actions.filter((a) => a.incidentId === incidentId);
+  const events = priorEvents.filter((e) => e.incidentId === incidentId || e.incidentId === ALL_INCIDENTS);
+  const values = fillReportValues({ actions, events, level: state.level, catalog: ctx.catalog });
+  const run = new Run(state, ctx, now);
+  run.state = {
+    ...run.state,
+    cases: { ...run.state.cases, [incidentId]: { ...current, closedAt: now, report: { values, markdown: fillTemplate(template, values) } } },
+  };
+  const pending = actions.filter((a) => a.status === "pending").length;
+  run.emit({
+    actor: role, type: "closed", incidentId,
+    detail: `${incidentId} closed; report written${pending ? ` (${pending} pending action${pending === 1 ? "" : "s"} not carried out)` : ""}`,
+  });
   return run.done();
 }
 

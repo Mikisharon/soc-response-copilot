@@ -127,7 +127,7 @@ export function checkInvestigator(investigator: InvestigatorOutput): Issue[] {
   return issues;
 }
 
-const PLACEHOLDERS = ["actions_taken", "rejected_actions", "time_to_contain", "autonomy_level"];
+export const REPORT_PLACEHOLDERS = ["actions_taken", "rejected_actions", "time_to_contain", "autonomy_level"];
 
 export function checkReport(
   template: string,
@@ -136,8 +136,8 @@ export function checkReport(
   const issue = (message: string): Issue => ({ guardrail: "reporter", where: "reporterTemplate", message });
   const used = [...template.matchAll(/\{\{(.*?)\}\}/g)].map((m) => m[1]!);
   return [
-    ...PLACEHOLDERS.filter((p) => !used.includes(p)).map((p) => issue(`placeholder {{${p}}} is missing`)),
-    ...used.filter((p) => !PLACEHOLDERS.includes(p)).map((p) => issue(`unknown placeholder {{${p}}}`)),
+    ...REPORT_PLACEHOLDERS.filter((p) => !used.includes(p)).map((p) => issue(`placeholder {{${p}}} is missing`)),
+    ...used.filter((p) => !REPORT_PLACEHOLDERS.includes(p)).map((p) => issue(`unknown placeholder {{${p}}}`)),
     ...findActionClaims(template, context.catalog, context.environment).map(({ actionId, sentence }) =>
       issue(`claims that ${actionId} was carried out: "${sentence}"`),
     ),

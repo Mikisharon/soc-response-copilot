@@ -186,6 +186,40 @@ describe("decisions on the server", () => {
   });
 });
 
+describe("entities and the report", () => {
+  it("shows executed actions in the entities' system state, and their undo", async () => {
+    const before = (await view("INC-1001")).systemState;
+    expect(before.users.find((u: { id: string }) => u.id === "noa.cohen")).toMatchObject({ activeSessions: 2, credentialsReset: false });
+    await call("POST", "/api/incidents/INC-1001/investigate?fast=1");
+    const after = (await view("INC-1001")).systemState;
+    const noa = after.users.find((u: { id: string }) => u.id === "noa.cohen");
+    expect(noa).toMatchObject({ activeSessions: 0, credentialsReset: true, mfaDevices: 0 });
+    expect(noa.mailRules.find((r: { id: string }) => r.id === "rule-3107")).toMatchObject({ removed: true });
+    const rule = await actionOf("INC-1001", "mail.remove_inbox_rule");
+    await call("POST", `/api/actions/${rule.id}/undo`, { role: "analyst" });
+    const restored = (await view("INC-1001")).systemState.users.find((u: { id: string }) => u.id === "noa.cohen");
+    expect(restored.mailRules.find((r: { id: string }) => r.id === "rule-3107")).toMatchObject({ removed: false });
+  });
+
+  it("closes an incident with a report filled from the audit log, after which it takes no decisions", async () => {
+    expect((await call("POST", "/api/incidents/INC-1001/close", { role: "analyst" })).status).toBe(409);
+    await call("POST", "/api/incidents/INC-1001/investigate?fast=1");
+    const block = await actionOf("INC-1001", "net.block_ip");
+    await decide(block.id, { decision: "approve", role: "analyst" });
+    const closed = await call("POST", "/api/incidents/INC-1001/close", { role: "lead" });
+    expect(closed.status).toBe(200);
+    expect(closed.body.events.map((e: { type: string }) => e.type)).toEqual(["closed"]);
+    const { incident } = closed.body;
+    expect(incident).toMatchObject({ closed: true, reportReady: true });
+    expect(incident.reportTemplate).toContain("{{actions_taken}}");
+    expect(incident.case.report.values.actions_taken).toContain("Approved by the analyst");
+    expect(incident.case.report.markdown).not.toContain("{{");
+    expect((await call("POST", "/api/incidents/INC-1001/close", { role: "lead" })).status).toBe(409);
+    const undo = await call("POST", `/api/actions/${block.id}/undo`, { role: "analyst" });
+    expect(undo.status).toBe(409);
+  });
+});
+
 describe("storage", () => {
   it("never loses an update to a concurrent request", async () => {
     await call("POST", "/api/incidents/INC-1004/investigate?fast=1");
