@@ -215,9 +215,10 @@ describe("autonomy switch", () => {
     const s = new Session("balanced");
     s.investigate("INC-1003");
     s.step((st) => setAutonomy(st, ctx, "aggressive", "lead", NOW));
-    expect(s.types).toEqual(["autonomy_changed", "gated", "executed"]); // the recording proposes isolation, not disabling the account
+    expect(s.types).toEqual(["autonomy_changed", "gated", "executed", "gated", "executed"]);
     const status = Object.fromEntries(s.state.actions.map((a) => [a.proposal.actionId, `${a.decision.gate}/${a.status}`]));
     expect(status["edr.isolate_host"]).toBe("auto/executed");
+    expect(status["idp.disable_account"]).toBe("auto/executed");
     expect(status["fs.enable_readonly"]).toBe("approve_two/pending");
     expect(s.last.events[0]).toMatchObject({ type: "autonomy_changed", incidentId: "*", detail: "Autonomy: balanced → aggressive" });
     expect(s.last.events.filter((e) => e.type === "executed").every((e) => e.actor === "ai" && e.detail.endsWith("(policy: aggressive)"))).toBe(true);

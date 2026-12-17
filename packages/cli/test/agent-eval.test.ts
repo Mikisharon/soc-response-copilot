@@ -160,8 +160,8 @@ describe("product metrics", () => {
       expect(result.levels[level].approvals).toBe(byLevel(level));
       expect(result.levels[level].timeToContainMs).toBe(AGENT_MS + byLevel(level) * HUMAN_APPROVAL_MS);
     }
-    // Balanced → Aggressive auto-contains the workstation; the HR share keeps its two approvals
-    expect(result.levels.balanced.approvals - result.levels.aggressive.approvals).toBe(1);
+    // Balanced → Aggressive auto-contains the workstation and the account; the HR share keeps its two approvals
+    expect(result.levels.balanced.approvals - result.levels.aggressive.approvals).toBe(2);
     expect(result.levels.aggressive.approvals).toBeGreaterThanOrEqual(2);
   });
 
