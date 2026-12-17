@@ -110,7 +110,7 @@ Copy the printed `database_id` into the Worker config when Claude Code creates i
 ---
 
 ## Step 9 — Deploy
-Same flow as the Dependency Risk Advisor (deploy Worker with D1, set `ALLOWED_ORIGINS`, GitHub Actions to Pages with `VITE_API_URL`). Before making the repo public, run the secret checks from that project.
+Same flow as the Dependency Risk Advisor (deploy Worker with D1, set `ALLOWED_ORIGINS`, GitHub Actions to Pages with `VITE_API_URL`). Before the first `npx wrangler deploy`, create the tables in the real database once: `npm run db:migrate:remote -w @soc/worker`. Repeat it whenever a new file is added under `packages/worker/migrations/`. Before making the repo public, run the secret checks from that project.
 
 ---
 
