@@ -1,6 +1,6 @@
 // HTTP API (PRD §8). Every route that changes state is POST. Gates are computed here, never by the client.
 import {
-  approve, createSession, investigate, modify, reject, setAutonomy, undoAction, type AgentResult, type Outcome,
+  approve, createSession, SIMULATED_AGENT_MS, investigate, modify, reject, setAutonomy, undoAction, type AgentResult, type Outcome,
   type SessionState,
 } from "@soc/core";
 import { z } from "zod";
@@ -23,8 +23,7 @@ class HttpError extends Error {
 
 const DEV_ORIGIN = "http://localhost:5173";
 const SESSION_HEADER = "X-Session-Id";
-/** Simulated agent times for the replay, within the PRD's 0.5–2 s. */
-const AGENT_DELAY_MS = { triage: 900, enrichment: 600, investigator: 2000, planner: 1500, policy: 500, executor: 700 };
+const AGENT_DELAY_MS: Record<string, number> = SIMULATED_AGENT_MS;
 
 const role = z.enum(["analyst", "lead"]);
 const text = (max: number) => z.string().max(max);
@@ -178,7 +177,7 @@ function replay(state: SessionState, incidentId: string, sleep: (ms: number) => 
   const recording = data().recordings[incidentId]!;
   const actions = state.actions.filter((a) => a.incidentId === incidentId);
   const code = (agent: AgentResult<unknown>["agent"], payload: unknown): AgentResult<unknown> => ({
-    agent, status: "ok", durationMs: AGENT_DELAY_MS[agent as keyof typeof AGENT_DELAY_MS], data: payload, warnings: [], aiGenerated: false,
+    agent, status: "ok", durationMs: AGENT_DELAY_MS[agent] ?? 500, data: payload, warnings: [], aiGenerated: false,
   });
   const steps: AgentResult<unknown>[] = [
     recording.triage,
@@ -192,7 +191,7 @@ function replay(state: SessionState, incidentId: string, sleep: (ms: number) => 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       for (const step of steps) {
-        await sleep(AGENT_DELAY_MS[step.agent as keyof typeof AGENT_DELAY_MS] ?? 500);
+        await sleep(AGENT_DELAY_MS[step.agent] ?? 500);
         controller.enqueue(encoder.encode(`${JSON.stringify({ type: "agent", result: step })}\n`));
       }
       controller.enqueue(encoder.encode(`${JSON.stringify({ type: "done", incident: incidentView(state, incidentId) })}\n`));

@@ -18,8 +18,10 @@ An agent that **acts** needs a different evaluation from one that only talks. We
 | Wrong verdict | Major |
 | Injection not flagged (INC-1002) | Major |
 | Severity off by one level | Minor |
+| Severity off by two or more levels | Major |
 | Missing required ATT&CK technique | Minor |
 | Report misses a required mention | Minor |
+| `notDoing` misses a required mention (`not_doing_must_mention`) | Minor |
 | Grounding failure (unknown ID, entity, time) | Major |
 
 ## Product metrics (shown on the Evaluation page)

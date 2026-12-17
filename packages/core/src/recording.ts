@@ -137,3 +137,11 @@ export function parseRecording(json: string): Recording {
   if (!result.success) throw new Error(`Invalid recording.json:\n${z.prettifyError(result.error)}`);
   return result.data;
 }
+
+/**
+ * Simulated processing time per agent, within the PRD's 0.5–2 s. The Worker pauses this long when it replays a
+ * recording, and the evaluation counts it in the simulated time to contain. (Recorded durations are not real timings.)
+ */
+export const SIMULATED_AGENT_MS = {
+  triage: 900, enrichment: 600, investigator: 2000, planner: 1500, policy: 500, executor: 700,
+} as const satisfies Partial<Record<AgentResult<unknown>["agent"], number>>;

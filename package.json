@@ -11,6 +11,7 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
+    "eval": "npm run --silent eval -w @soc/cli",
     "eval:policy": "npm run --silent eval:policy -w @soc/cli",
     "record": "tsx packages/cli/src/main.ts record",
     "guard": "tsx packages/cli/src/main.ts guard",
