@@ -88,8 +88,8 @@ export function IncidentPage({ id }: { id: string }) {
       <header className="incident-head band">
         <p className="crumbs"><a href={href.queue}>Incident queue</a> / {incident.id}</p>
         <div className="incident-title">
-          <span className="numeral">{incident.id.replace("INC-", "")}</span>
           <div>
+            <p className="incident-id">{incident.id}</p>
             <h1>{incident.title}</h1>
             <p className="meta">
               <SeverityBadge severity={incident.severity} />

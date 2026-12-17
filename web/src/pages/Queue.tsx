@@ -4,7 +4,7 @@ import { SeverityBadge } from "../components/bits";
 import { utcDateTime } from "../format";
 import { href } from "../router";
 import { useApp } from "../state";
-import type { IncidentSummary } from "../types";
+import type { IncidentSummary, Severity } from "../types";
 
 /** The incidents' clock is fixed (data/environment.json), so age is shown against the newest incident, not today. */
 function age(createdAt: string, newest: string): string {
@@ -14,6 +14,11 @@ function age(createdAt: string, newest: string): string {
   const hours = Math.floor(minutes / 60);
   return hours < 24 ? `${hours} h earlier` : `${Math.floor(hours / 24)} d earlier`;
 }
+
+/** What the analyst decides first: the Start-here incident, then by severity. Unknown severity goes last. */
+const SEVERITY_RANK: Record<Severity, number> = { critical: 0, high: 1, medium: 2, low: 3 };
+const rank = (i: IncidentSummary) => (i.severity ? SEVERITY_RANK[i.severity] : 4);
+const byPriority = (a: IncidentSummary, b: IncidentSummary) => Number(b.startHere) - Number(a.startHere) || rank(a) - rank(b);
 
 export function QueuePage() {
   const { revision, setError } = useApp();
@@ -36,12 +41,12 @@ export function QueuePage() {
         <div className="loading">Loading incidents…</div>
       ) : (
         <ol className="queue-list">
-          {incidents.map((incident) => (
-            <li key={incident.id} className={`queue-item ${incident.startHere ? "start-here" : ""}`}>
+          {[...incidents].sort(byPriority).map((incident) => (
+            <li key={incident.id} className={`queue-item sev-edge-${incident.severity ?? "unknown"} ${incident.startHere ? "start-here" : ""}`}>
               <a href={href.incident(incident.id)}>
-                <span className="numeral">{incident.id.replace("INC-", "")}</span>
                 <span className="queue-body">
                   {incident.startHere && <span className="start-tag">Start here</span>}
+                  <span className="incident-id">{incident.id}</span>
                   <span className="queue-title">{incident.title}</span>
                   <span className="queue-meta">
                     <SeverityBadge severity={incident.severity} />
@@ -49,7 +54,7 @@ export function QueuePage() {
                     <span className="muted">{age(incident.createdAt, newest)}</span>
                   </span>
                 </span>
-                <span className="queue-status">{status(incident)}</span>
+                <Status incident={incident} />
               </a>
             </li>
           ))}
@@ -59,9 +64,11 @@ export function QueuePage() {
   );
 }
 
-function status(i: IncidentSummary): string {
-  if (i.reportReady) return "Closed · report ready";
-  if (i.closed) return "Closed as false positive";
-  if (!i.investigated) return "New";
-  return i.awaitingApproval > 0 ? `${i.awaitingApproval} awaiting approval` : "Investigated";
+/** Only "awaiting approval" asks something of the analyst, so only it is highlighted. */
+function Status({ incident: i }: { incident: IncidentSummary }) {
+  if (i.reportReady) return <span className="queue-status">Closed · report ready</span>;
+  if (i.closed) return <span className="queue-status">Closed as false positive</span>;
+  if (!i.investigated) return <span className="queue-status">New</span>;
+  if (i.awaitingApproval > 0) return <span className="queue-status needs-action">{i.awaitingApproval} awaiting approval</span>;
+  return <span className="queue-status">Investigated</span>;
 }

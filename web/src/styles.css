@@ -1,5 +1,5 @@
 /* SOC Response Copilot — a calm console. White ground, near-black ink, one grey family, and signal red kept for what
-   is critical or cannot be undone. Dark theme is the same idea at night. */
+   is critical or cannot be undone. Amber marks high severity only. Dark theme is the same idea at night. */
 
 :root {
   color-scheme: light dark;
@@ -16,6 +16,7 @@
   --ok-soft: light-dark(#e9f4ed, #14261b);
   --focus: light-dark(#1240e0, #8fa8ff);
   --mark: light-dark(#fff4c2, #3d3410);
+  --amber: light-dark(#c25e00, #ffa94d);
   --font: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
@@ -176,25 +177,31 @@ label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 6px; }
 .page-head h1 { max-width: 20ch; margin-bottom: 14px; }
 .lede { font-size: 17px; max-width: 68ch; color: var(--muted); }
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-.numeral {
-  font-weight: 800; font-variation-settings: "wdth" 125; font-size: clamp(44px, 6vw, 84px); line-height: 0.9;
-  letter-spacing: -0.03em; font-feature-settings: "tnum";
-}
+/* Incident IDs are reference, not a headline: small and monospace, above the title. */
+.incident-id { display: block; font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: 0.02em; margin: 0; }
 
 /* ---------- Queue ---------- */
 .queue-list { list-style: none; padding: 0; margin: 0 auto; border-top: 3px solid var(--line-strong); }
-.queue-item { border-bottom: 1px solid var(--line); }
+/* Severity is the strongest cue: a colored edge on every row, strongest for critical. */
+.queue-item { border-bottom: 1px solid var(--line); border-left: 6px solid var(--sev-edge, var(--line)); }
+.sev-edge-critical { --sev-edge: var(--red); }
+.sev-edge-high { --sev-edge: var(--amber); }
+.sev-edge-medium { --sev-edge: var(--muted); }
+.sev-edge-low, .sev-edge-unknown { --sev-edge: var(--line); }
 .queue-item a {
-  display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr) auto; gap: 8px 28px; align-items: center;
-  padding: 22px 0; text-decoration: none;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; align-items: center;
+  padding: 22px 0 22px 20px; text-decoration: none;
 }
 .queue-item a:hover { background: var(--bg-alt); }
-.queue-item .numeral { color: var(--muted); }
-.queue-item a:hover .numeral, .start-here .numeral { color: var(--ink); }
 .queue-body { display: grid; gap: 8px; }
+.queue-body .incident-id { margin-bottom: -4px; }
 .queue-title { font-size: 21px; font-weight: 700; line-height: 1.2; }
 .queue-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 14px; }
 .queue-status { font-size: 14px; color: var(--muted); text-align: right; }
+.queue-status.needs-action {
+  justify-self: end; font-weight: 700; color: var(--ink); background: var(--mark);
+  padding: 3px 10px; border-radius: 4px; white-space: nowrap;
+}
 .start-tag {
   justify-self: start; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 99px;
   background: var(--red); color: #fff;
@@ -202,11 +209,13 @@ label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 6px; }
 @media (max-width: 640px) {
   .queue-item a { grid-template-columns: minmax(0, 1fr); }
   .queue-status { text-align: left; }
+  .queue-status.needs-action { justify-self: start; }
 }
 
 /* ---------- Incident ---------- */
 .incident-head { border-bottom: 1px solid var(--line); }
-.incident-title { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px 28px; align-items: start; margin-bottom: 26px; }
+.incident-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; align-items: start; margin-bottom: 26px; }
+.incident-title .incident-id { margin-bottom: 6px; }
 .incident-title h1 { font-size: clamp(28px, 3.2vw, 40px); margin-bottom: 12px; max-width: 26ch; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 14px; color: var(--muted); }
 .status-closed { font-weight: 700; color: var(--ink); }
